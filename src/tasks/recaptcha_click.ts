@@ -1,5 +1,15 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
+/**
+ * @deprecated since v1.1.0, CapMonster Cloud documents reCAPTCHA click as
+ * {@link ComplexImageTask} with `class: "recaptcha"`. Will be removed in 2.0.
+ */
 export class RecaptchaClickTask extends UAProxy {
     /**
      * Initialize a new RecaptchaClickTask for handling reCAPTCHA click-based captchas
@@ -27,11 +37,14 @@ export class RecaptchaClickTask extends UAProxy {
         task: Omit<IRecaptchaClickTaskRequest, "type"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        warnOnce(
+            'RecaptchaClickTask is deprecated: CapMonster Cloud documents reCAPTCHA click as ComplexImageTask with class "recaptcha". It will be removed in 2.0.'
+        )
         const data: IRecaptchaClickTaskRequest = {
             type: "RecaptchaClickTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData] = this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -55,6 +68,29 @@ export class RecaptchaClickTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IRecaptchaClickTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IRecaptchaClickTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IRecaptchaClickTaskResponse>(
+            taskId,
+            timeout
+        )
 }
 
 interface IRecaptchaClickTaskRequest extends ITask {

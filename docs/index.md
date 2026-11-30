@@ -24,7 +24,28 @@ order: 100
 - [Data Dome](/usage/data-dome/)
 - [Imperva (Incapsula)](/usage/imperva/)
 - [TenDI](/usage/tendi/)
-- [Complex Image](/usage/complex-image/)
+- [Complex Image](/usage/complex-image/) (reCAPTCHA grids and recognition tasks)
+- [ReCaptcha v3 Enterprise](/usage/recaptcha-v3-enterprise/)
+- [Altcha](/usage/altcha/)
+- [Hunt](/usage/hunt/)
+- [TSPD](/usage/tspd/)
+- [Cloudflare Waiting Room](/usage/turnstile-waitroom/)
+- [Alibaba (Aliyun)](/usage/alibaba/)
+- [Friendly Captcha](/usage/friendly/)
+- [Proton](/usage/proton/)
+- [FengkongCloud](/usage/fengkongcloud/)
+- [HeyTap](/usage/heytap/)
+- [ARCaptcha](/usage/arcaptcha/)
+
+`BasiliskTask`, `MtCaptchaTask`, `ProsopoTask` and `YidunTask` are also available; `RecaptchaClickTask`, `CastleTask` and `TemuTask` are deprecated (no longer in the CapMonster Cloud docs) and will be removed in 2.0.
+
+## What's new in 1.1
+
+- New tasks: Alibaba, Friendly Captcha, FengkongCloud, ARCaptcha, HeyTap, Proton, reCAPTCHA v3 Enterprise, and Complex Image recognition tasks.
+- Task cost: `getTaskResultDetailed` and `joinTaskResultDetailed` return the status, solution and `cost`.
+- Altcha, Hunt, TSPD and the Cloudflare waiting room send the requests the current API documents when you pass their new fields; the old forms still work, with a deprecation warning.
+- Basilisk and MTCaptcha send the documented task types, and documented task types no longer get a `Proxyless` suffix (deprecated forms keep the 1.0 request).
+- New fields: TenDI `metadata` and proxy, DataDome `datadomeVersion`, reCAPTCHA v2 Enterprise `minScore`, Yidun Enterprise fields, MTCaptcha `pageAction` and `isInvisible`.
 
 ---
 

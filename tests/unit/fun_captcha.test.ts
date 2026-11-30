@@ -21,7 +21,7 @@ describe("FuncaptchaTask - Unit", () => {
         expect(task.websitePublicKey).toBe("public-key-123")
     })
 
-    test("createWithTask sends FunCaptchaTaskProxyless without proxy", async () => {
+    test("createWithTask sends FunCaptchaTask without proxy", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 300 },
         })
@@ -30,7 +30,7 @@ describe("FuncaptchaTask - Unit", () => {
             websitePublicKey: "public-key-123",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("FunCaptchaTaskProxyless")
+        expect(sentData.task.type).toBe("FunCaptchaTask")
     })
 
     test("getTaskResult returns solution", async () => {

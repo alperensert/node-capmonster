@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    IProxyTaskRequest,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnProxyRequired,
+} from "../capmonster"
 
 /**
  * DataDomeTask class for handling data dome captchas
@@ -42,6 +49,7 @@ export class DataDomeTask extends UAProxy {
             ...rest,
             ...this.resolveProxy(proxy),
         }
+        if (data.proxyType === undefined) warnProxyRequired("DataDomeTask")
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)
     }
@@ -65,6 +73,26 @@ export class DataDomeTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IDataDomeTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IDataDomeTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IDataDomeTaskResponse>(taskId, timeout)
 }
 
 interface IDataDomeTaskRequestMetaData {
@@ -85,9 +113,15 @@ interface IDataDomeTaskRequestMetaData {
      * in the Set-Cookie request header: "datadome=..."
      */
     datadomeCookie: string
+    /**
+     * Solving method version. "new" uses the updated method that supports both
+     * the i.js and c.js scripts; without it, the legacy i.js-only method is used.
+     * @since v1.1.0
+     */
+    datadomeVersion?: "new" | string
 }
 
-interface IDataDomeTaskRequest extends ITask {
+interface IDataDomeTaskRequest extends ITask, IProxyTaskRequest {
     type: "CustomTask"
     class: "DataDome"
     /**

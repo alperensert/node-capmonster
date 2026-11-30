@@ -154,7 +154,12 @@ export class CapmonsterClient {
 
     protected _getTaskResult = async <T extends ITaskSolution>(
         taskId: number
-    ): Promise<T | null> => {
+    ): Promise<T | null> =>
+        (await this._getTaskResultDetailed<T>(taskId)).solution
+
+    protected _getTaskResultDetailed = async <T extends ITaskSolution>(
+        taskId: number
+    ): Promise<TaskResult<T>> => {
         const requestData: Omit<IRequest, "callbackUrl"> = {
             clientKey: this.clientKey,
             taskId: taskId,
@@ -163,18 +168,30 @@ export class CapmonsterClient {
             WithRequired<ITaskResponse<T>, "status">
         >(CapmonsterClient.taskResultUrl, requestData)
         this.checkResponse(data)
-        return this.isReady(data) ? data.solution : null
+        const ready = this.isReady(data)
+        return {
+            status: data.status,
+            solution: ready ? data.solution : null,
+            cost: data.cost,
+        }
     }
 
     protected _joinTaskResult = async <T extends ITaskSolution>(
         taskId: number,
         timeout?: number
-    ) => {
+    ): Promise<T> =>
+        (await this._joinTaskResultDetailed<T>(taskId, timeout)).solution
+
+    protected _joinTaskResultDetailed = async <T extends ITaskSolution>(
+        taskId: number,
+        timeout?: number
+    ): Promise<TaskResult<T> & { solution: T }> => {
         const _timeout =
             timeout && timeout <= 300 && timeout > 0 ? timeout : this.timeout
         for (let i = 0; i <= _timeout + 1; i += 2) {
-            const result = await this._getTaskResult<T>(taskId)
-            if (result !== null) return result
+            const result = await this._getTaskResultDetailed<T>(taskId)
+            if (result.solution !== null)
+                return { ...result, solution: result.solution }
             await this.timer(2000)
         }
         throw new CapmonsterError({
@@ -341,6 +358,11 @@ export class UAProxy extends CapmonsterClient {
         return [data, false]
     }
 
+    /**
+     * Adds the task's proxy, or the global one, to the task data.
+     * The task type is left as it is: the API takes the proxy as optional
+     * fields of the same type, so no "Proxyless" suffix is added (since v1.1.0).
+     */
     protected isProxyTask = <T extends ITask>(
         data: T,
         taskProxy?: ProxyConfig
@@ -359,15 +381,66 @@ export class UAProxy extends CapmonsterClient {
             }
             return [dataWithProxy, true]
         }
-        const d = data
-        d.type += "Proxyless"
-        return [d, false]
+        return [data, false]
+    }
+
+    /**
+     * The 1.0 behaviour of {@link isProxyTask}, kept for deprecated request
+     * forms so they are sent exactly as before: without a proxy, "Proxyless"
+     * is appended to the type. Will be removed in 2.0.
+     */
+    protected isLegacyProxyTask = <T extends ITask>(
+        data: T,
+        taskProxy?: ProxyConfig
+    ): [(T & IProxyTaskRequest) | T, boolean] => {
+        const [proxyData, hasProxy] = this.isProxyTask(data, taskProxy)
+        if (hasProxy) return [proxyData, true]
+        return [{ ...data, type: `${data.type}Proxyless` }, false]
     }
 
     protected resolveProxy = (taskProxy?: ProxyConfig): IProxyTaskRequest => {
         return taskProxy ?? this.proxy
     }
 }
+
+const shownWarnings = new Set<string>()
+
+/**
+ * Writes a warning once per process, so repeated task creation
+ * doesn't flood the logs.
+ * @internal
+ */
+export const warnOnce = (message: string): void => {
+    if (shownWarnings.has(message)) return
+    shownWarnings.add(message)
+    console.warn(message)
+}
+
+/**
+ * Resets the warnings shown by {@link warnOnce}. Used by tests.
+ * @internal
+ */
+export const resetWarnings = (): void => shownWarnings.clear()
+
+/**
+ * Warns that a task is sent without the proxy the API documents as required.
+ * @internal
+ */
+export const warnProxyRequired = (taskName: string): void =>
+    warnOnce(
+        `${taskName}: CapMonster Cloud requires a proxy for this task, but none was given. The task may fail; pass "proxy" to task() or createWithTask().`
+    )
+
+/**
+ * Builds the error thrown when task data is rejected before it is sent.
+ * @internal
+ */
+export const invalidTaskData = (description: string): CapmonsterError =>
+    new CapmonsterError({
+        errorId: -1,
+        errorCode: "ERROR_INVALID_TASK_DATA",
+        errorDescription: description,
+    })
 
 type WithRequired<T, K extends keyof T> = T & { [P in K]-?: T[P] }
 type PartialBy<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
@@ -417,6 +490,24 @@ export interface ITaskResponse<T extends ITaskSolution>
     extends IErrorResponse,
         Pick<IResponse, "status"> {
     solution?: T
+    cost?: number
+}
+
+/**
+ * Task result with its status and cost, as returned by the
+ * `getTaskResultDetailed` and `joinTaskResultDetailed` methods.
+ * @since v1.1.0
+ */
+export interface TaskResult<T extends ITaskSolution = ITaskSolution> {
+    status: "processing" | "ready"
+    /**
+     * Solution of the task, null while the task is processing
+     */
+    solution: T | null
+    /**
+     * Cost of the task in USD, if the API reported it
+     */
+    cost?: number
 }
 
 export interface IResponse extends IErrorResponse {

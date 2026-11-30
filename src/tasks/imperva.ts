@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    IProxyTaskRequest,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class ImpervaTask extends UAProxy {
     /**
@@ -38,6 +45,7 @@ export class ImpervaTask extends UAProxy {
             ...rest,
             ...this.resolveProxy(proxy),
         }
+        if (data.proxyType === undefined) warnProxyRequired("ImpervaTask")
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)
     }
@@ -61,6 +69,26 @@ export class ImpervaTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IImpervaTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IImpervaTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IImpervaTaskResponse>(taskId, timeout)
 }
 
 interface IImpervaTaskRequestMetaData {
@@ -73,12 +101,12 @@ interface IImpervaTaskRequestMetaData {
      */
     incapsulaCookies: string
     /**
-     * Reese84 URL endpoint
+     * Reese84 URL endpoint, if the site uses it. Optional since v1.1.0.
      */
-    reese84UrlEndpoint: string
+    reese84UrlEndpoint?: string
 }
 
-interface IImpervaTaskRequest extends ITask {
+interface IImpervaTaskRequest extends ITask, IProxyTaskRequest {
     type: "CustomTask"
     class: "Imperva"
     /**

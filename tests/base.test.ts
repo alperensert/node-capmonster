@@ -77,10 +77,13 @@ describe("CapmonsterClient - reportIncorrect", () => {
         captcha = new RecaptchaV2Task(process.env.API_KEY!)
     })
 
-    test("reportIncorrectTokenCaptcha with invalid taskId throws CapmonsterError", async () => {
-        await expect(captcha.reportIncorrectTokenCaptcha(99)).rejects.toThrow(
-            CapmonsterError
-        )
+    test("reportIncorrectTokenCaptcha with invalid taskId resolves without error", async () => {
+        // The API rejected unknown taskIds for token reports until at least
+        // March 2026; it now accepts them, like image reports. The SDK still
+        // throws CapmonsterError on an error response (see tests/unit/api_methods.test.ts).
+        await expect(
+            captcha.reportIncorrectTokenCaptcha(99)
+        ).resolves.toBeUndefined()
     })
 
     test("reportIncorrectImageCaptcha with invalid taskId resolves without error", async () => {
@@ -171,13 +174,22 @@ describe("UAProxy", () => {
         )
         expect(isUserAgentTask as boolean).toBe(true)
     })
-    test("check isProxyTask +Proxyless", () => {
+    test("check isProxyTask without proxy keeps the type", () => {
         const taskType = "ReCaptchaV2_jstkidding"
         const task: ITask = {
             type: taskType,
         }
         const [data, isProxyTask] = (captcha as any)["isProxyTask"](task)
-        expect((data as ITask).type).toContain("Proxyless")
+        expect((data as ITask).type).toBe(taskType)
+        expect(isProxyTask as boolean).toBe(false)
+    })
+    test("check isLegacyProxyTask +Proxyless", () => {
+        const taskType = "ReCaptchaV2_jstkidding"
+        const task: ITask = {
+            type: taskType,
+        }
+        const [data, isProxyTask] = (captcha as any)["isLegacyProxyTask"](task)
+        expect((data as ITask).type).toBe(`${taskType}Proxyless`)
         expect(isProxyTask as boolean).toBe(false)
     })
 })

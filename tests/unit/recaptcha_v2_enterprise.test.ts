@@ -44,7 +44,7 @@ describe("RecaptchaV2EnterpriseTask - Unit", () => {
         })
         const sentData = mockPost.mock.calls[0][1]
         expect(sentData.task.pageAction).toBe("login_test")
-        expect(sentData.task.type).toBe("RecaptchaV2EnterpriseTaskProxyless")
+        expect(sentData.task.type).toBe("RecaptchaV2EnterpriseTask")
     })
 
     test("getTaskResult returns solution", async () => {

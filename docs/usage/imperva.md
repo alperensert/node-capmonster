@@ -6,7 +6,7 @@ order: 90
 
 # Imperva (Incapsula)
 
-Solve Imperva/Incapsula anti-bot challenges. **Proxy is required.**
+Solve Imperva/Incapsula anti-bot challenges. **Proxy is required**; without one the task is still sent, with a warning.
 
 ## Basic usage
 
@@ -42,7 +42,8 @@ console.log(result.domains)
 | `websiteURL` | string | Yes | Page URL |
 | `metadata.incapsulaScriptUrl` | string | Yes | Incapsula script URL |
 | `metadata.incapsulaCookies` | string | Yes | Incapsula cookies from the site |
-| `metadata.reese84UrlEndpoint` | string | Yes | Reese84 URL endpoint |
+| `metadata.reese84UrlEndpoint` | string | No | Reese84 URL endpoint, if the site uses it (optional since v1.1.0) |
+| `proxy` | ProxyConfig | **Yes** | See [Proxy & User Agent](/usage/proxy-and-user-agent/) |
 
 ## Response
 

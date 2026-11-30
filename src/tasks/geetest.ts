@@ -16,7 +16,7 @@ export class GeeTestTask extends UAProxy {
      * @since v0.4
      */
     public task = (
-        task: Omit<IGeeTestTaskRequest, "type"> & {
+        task: Omit<IGeeTestTaskRequest, "type" | "version"> & {
             proxy?: ProxyConfig
         }
     ) => task
@@ -28,13 +28,14 @@ export class GeeTestTask extends UAProxy {
      * @since v0.4
      */
     public createWithTask = async (
-        task: Omit<IGeeTestTaskRequest, "type"> & {
+        task: Omit<IGeeTestTaskRequest, "type" | "version"> & {
             proxy?: ProxyConfig
         }
     ): Promise<number> => {
         const { proxy, ...rest } = task
         const data: IGeeTestTaskRequest = {
             type: "GeeTestTask",
+            version: 3,
             ...rest,
         }
         const [proxyData] = this.isProxyTask(data, proxy)
@@ -61,10 +62,35 @@ export class GeeTestTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IGeeTestTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IGeeTestTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IGeeTestTaskResponse>(taskId, timeout)
 }
 
 interface IGeeTestTaskRequest extends ITask {
     type: "GeeTestTask" | "GeeTestTaskProxyless"
+    /**
+     * GeeTest version, always 3 for this task. See {@link GeeTestV4Task} for version 4.
+     * @since v1.1.0
+     */
+    version: 3
     /**
      * Address of the page on which the captcha is recognized
      */

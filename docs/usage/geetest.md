@@ -47,6 +47,8 @@ console.log(result.seccode)
 | `geetestApiServerSubdomain` | string | No | API subdomain if not `api.geetest.com` |
 | `geetestGetLib` | string | No | Captcha script path (JSON string) |
 
+`version: 3` is added to the request automatically (since v1.1.0).
+
 ### V3 response
 
 | Field | Type | Description |

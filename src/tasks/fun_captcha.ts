@@ -1,4 +1,11 @@
-import { UAProxy, ITask, ITaskSolution, ProxyConfig } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class FuncaptchaTask extends UAProxy {
     /**
@@ -37,7 +44,12 @@ export class FuncaptchaTask extends UAProxy {
             type: "FunCaptchaTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        if (!hasProxy) warnProxyRequired("FuncaptchaTask")
+        if (!rest.websitePublicKey)
+            warnOnce(
+                "FuncaptchaTask: CapMonster Cloud requires websitePublicKey, but none was given. The task may fail."
+            )
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -61,6 +73,26 @@ export class FuncaptchaTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IFuncaptchaTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IFuncaptchaTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IFuncaptchaTaskResponse>(taskId, timeout)
 }
 
 interface IFuncaptchaTaskRequest extends ITask {

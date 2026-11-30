@@ -1,5 +1,15 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
+/**
+ * @deprecated since v1.1.0, CastleTask is no longer in the CapMonster Cloud
+ * docs. Will be removed in 2.0.
+ */
 export class CastleTask extends UAProxy {
     /**
      * Initialize a new CastleTask for handling Castle captchas
@@ -27,11 +37,14 @@ export class CastleTask extends UAProxy {
         task: Omit<ICastleTaskRequest, "type"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        warnOnce(
+            "CastleTask is deprecated: it is no longer in the CapMonster Cloud docs and may stop working. It will be removed in 2.0."
+        )
         const data: ICastleTaskRequest = {
             type: "CastleTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData] = this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -55,6 +68,26 @@ export class CastleTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<ICastleTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<ICastleTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<ICastleTaskResponse>(taskId, timeout)
 }
 
 interface ICastleTaskRequest extends ITask {

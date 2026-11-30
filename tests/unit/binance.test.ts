@@ -23,7 +23,7 @@ describe("BinanceTask - Unit", () => {
         expect(task.validateId).toBe("validate-456")
     })
 
-    test("createWithTask sends BinanceTaskProxyless without proxy", async () => {
+    test("createWithTask sends BinanceTask without proxy", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 200 },
         })
@@ -33,7 +33,7 @@ describe("BinanceTask - Unit", () => {
             validateId: "validate-456",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("BinanceTaskProxyless")
+        expect(sentData.task.type).toBe("BinanceTask")
         expect(sentData.task.websiteKey).toBe("bizId-123")
         expect(sentData.task.validateId).toBe("validate-456")
     })

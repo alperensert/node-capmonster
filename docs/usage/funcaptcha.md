@@ -35,11 +35,12 @@ console.log(result.token)
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `websiteURL` | string | Yes | Page URL |
-| `websitePublicKey` | string | No | FunCaptcha public key (`pk` parameter) |
+| `websitePublicKey` | string | Yes* | FunCaptcha public key (`pk` parameter). *The API requires it; the SDK warns without it |
 | `funcaptchaApiJSSubdomain` | string | No | Arkose Labs subdomain (domain only, no `https://`) |
 | `data` | string | No | JSON string with `blob` value |
 | `cookies` | string | No | Format: `name1=val1; name2=val2` |
 | `noCache` | boolean | No | Force fresh token generation |
+| `proxy` | ProxyConfig | Yes* | *The API requires a proxy; the SDK sends the task without one, with a warning |
 
 ## Response
 

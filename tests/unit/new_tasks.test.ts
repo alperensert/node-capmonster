@@ -2,10 +2,8 @@
 import { describe, test, expect, beforeEach, jest } from "bun:test"
 import {
     AltchaTask,
-    BasiliskTask,
     CastleTask,
     HuntTask,
-    MtCaptchaTask,
     ProsopoTask,
     RecaptchaClickTask,
     TSPDTask,
@@ -15,29 +13,60 @@ import {
     TenDITask,
 } from "../../src"
 
-// Pattern A tasks: extend UAProxy, websiteURL + websiteKey, support proxy with Proxyless suffix
+// Pattern A tasks: extend UAProxy, websiteURL + websiteKey, optional proxy.
+// Deprecated request forms keep the 1.0 "Proxyless" suffix without a proxy.
 const patternATasks = [
-    { name: "AltchaTask", Class: AltchaTask, type: "AltchaTask" },
-    { name: "BasiliskTask", Class: BasiliskTask, type: "BasiliskTask" },
-    { name: "CastleTask", Class: CastleTask, type: "CastleTask" },
-    { name: "HuntTask", Class: HuntTask, type: "HuntTask" },
-    { name: "MtCaptchaTask", Class: MtCaptchaTask, type: "MtCaptchaTask" },
-    { name: "ProsopoTask", Class: ProsopoTask, type: "ProsopoTask" },
+    {
+        name: "AltchaTask",
+        Class: AltchaTask,
+        type: "AltchaTask",
+        proxyless: "AltchaTaskProxyless",
+    },
+    {
+        name: "CastleTask",
+        Class: CastleTask,
+        type: "CastleTask",
+        proxyless: "CastleTaskProxyless",
+    },
+    {
+        name: "HuntTask",
+        Class: HuntTask,
+        type: "HuntTask",
+        proxyless: "HuntTaskProxyless",
+    },
+    {
+        name: "ProsopoTask",
+        Class: ProsopoTask,
+        type: "ProsopoTask",
+        proxyless: "ProsopoTask",
+    },
     {
         name: "RecaptchaClickTask",
         Class: RecaptchaClickTask,
         type: "RecaptchaClickTask",
+        proxyless: "RecaptchaClickTaskProxyless",
     },
-    { name: "TSPDTask", Class: TSPDTask, type: "TSPDTask" },
+    {
+        name: "TSPDTask",
+        Class: TSPDTask,
+        type: "TSPDTask",
+        proxyless: "TSPDTaskProxyless",
+    },
     {
         name: "TurnstileWaitroomTask",
         Class: TurnstileWaitroomTask,
         type: "TurnstileWaitroomTask",
+        proxyless: "TurnstileWaitroomTaskProxyless",
     },
-    { name: "YidunTask", Class: YidunTask, type: "YidunTask" },
+    {
+        name: "YidunTask",
+        Class: YidunTask,
+        type: "YidunTask",
+        proxyless: "YidunTask",
+    },
 ] as const
 
-for (const { name, Class, type } of patternATasks) {
+for (const { name, Class, type, proxyless } of patternATasks) {
     describe(`${name} - Unit`, () => {
         let client: InstanceType<typeof Class>
         let mockPost: ReturnType<typeof jest.fn>
@@ -57,7 +86,7 @@ for (const { name, Class, type } of patternATasks) {
             expect(task.websiteKey).toBe("site-key-123")
         })
 
-        test(`createWithTask sends ${type}Proxyless without proxy`, async () => {
+        test(`createWithTask sends ${proxyless} without proxy`, async () => {
             mockPost.mockResolvedValueOnce({
                 data: { errorId: 0, taskId: 100 },
             })
@@ -66,7 +95,7 @@ for (const { name, Class, type } of patternATasks) {
                 websiteKey: "site-key-123",
             })
             const sentData = mockPost.mock.calls[0][1]
-            expect(sentData.task.type).toBe(`${type}Proxyless`)
+            expect(sentData.task.type).toBe(proxyless)
         })
 
         test(`createWithTask sends ${type} with per-task proxy`, async () => {

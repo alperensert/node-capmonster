@@ -41,17 +41,34 @@ pnpm add node-capmonster
 | reCAPTCHA v2 | `RecaptchaV2Task` | Optional |
 | reCAPTCHA v2 Enterprise | `RecaptchaV2EnterpriseTask` | Optional |
 | reCAPTCHA v3 | `RecaptchaV3Task` | Built-in |
-| FunCaptcha (Arkose Labs) | `FuncaptchaTask` | Optional |
+| reCAPTCHA v3 Enterprise | `RecaptchaV3EnterpriseTask` | Built-in |
+| FunCaptcha (Arkose Labs) | `FuncaptchaTask` | **Required** |
 | GeeTest v3 | `GeeTestTask` | Optional |
 | GeeTest v4 | `GeeTestV4Task` | Optional |
 | Cloudflare Turnstile | `TurnstileTask` | Optional |
+| Cloudflare Waiting Room | `TurnstileWaitroomTask` | **Required** |
 | Image to Text | `ImageToTextTask` | N/A |
 | AWS WAF | `AmazonTask` | Optional |
 | Binance | `BinanceTask` | Optional |
 | DataDome | `DataDomeTask` | **Required** |
 | Imperva (Incapsula) | `ImpervaTask` | **Required** |
 | TenDI | `TenDITask` | Optional |
-| Complex Image | `ComplexImageTask` | N/A |
+| Complex Image (reCAPTCHA, recognition) | `ComplexImageTask` | N/A |
+| Alibaba (Aliyun) | `AlibabaTask` | Optional |
+| Altcha | `AltchaTask` | Optional |
+| ARCaptcha | `ARCaptchaTask` | N/A |
+| Basilisk | `BasiliskTask` | Optional |
+| FengkongCloud | `FengkongCloudTask` | N/A |
+| Friendly Captcha | `FriendlyTask` | Optional |
+| HeyTap | `HeyTapTask` | N/A |
+| Hunt | `HuntTask` | **Required** |
+| MTCaptcha | `MtCaptchaTask` | Optional |
+| Prosopo | `ProsopoTask` | Optional |
+| Proton | `ProtonTask` | **Required** |
+| TSPD | `TSPDTask` | **Required** |
+| Yidun (NECaptcha) | `YidunTask` | Optional |
+
+`RecaptchaClickTask`, `CastleTask` and `TemuTask` are deprecated: they are no longer in the CapMonster Cloud docs, still work with a warning, and will be removed in 2.0.
 
 ## Quick Start
 
@@ -178,6 +195,18 @@ try {
         console.error(`${err.errorCode}: ${err.errorDescription}`)
     }
 }
+```
+
+</details>
+
+<details>
+<summary><strong>Task cost</strong></summary>
+
+```ts
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResultDetailed(taskId)
+
+console.log(result.solution, result.cost)
 ```
 
 </details>

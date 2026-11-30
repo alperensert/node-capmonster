@@ -23,7 +23,7 @@ describe("GeeTestTask - Unit", () => {
         expect(task.challenge).toBe("challenge-abc")
     })
 
-    test("createWithTask sends GeeTestTaskProxyless without proxy", async () => {
+    test("createWithTask sends GeeTestTask without proxy", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 900 },
         })
@@ -33,7 +33,7 @@ describe("GeeTestTask - Unit", () => {
             challenge: "challenge-abc",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("GeeTestTaskProxyless")
+        expect(sentData.task.type).toBe("GeeTestTask")
     })
 
     test("createWithTask sends GeeTestTask with per-task proxy", async () => {
@@ -98,7 +98,7 @@ describe("GeeTestV4Task - Unit", () => {
         expect(task.initParameters).toEqual({ captcha_id: "abc123" })
     })
 
-    test("createWithTask sends GeeTestTaskProxyless with version 4", async () => {
+    test("createWithTask sends GeeTestTask with version 4", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 950 },
         })
@@ -108,7 +108,7 @@ describe("GeeTestV4Task - Unit", () => {
             initParameters: { captcha_id: "abc123" },
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("GeeTestTaskProxyless")
+        expect(sentData.task.type).toBe("GeeTestTask")
         expect(sentData.task.version).toBe(4)
     })
 

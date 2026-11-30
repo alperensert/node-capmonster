@@ -1,4 +1,10 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
 export class AltchaTask extends UAProxy {
     /**
@@ -15,7 +21,9 @@ export class AltchaTask extends UAProxy {
      * @returns Only the task you created {@link IAltchaTaskRequest}
      */
     public task = (
-        task: Omit<IAltchaTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IAltchaTaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
     ) => task
 
     /**
@@ -24,14 +32,21 @@ export class AltchaTask extends UAProxy {
      * @returns ID of the created task
      */
     public createWithTask = async (
-        task: Omit<IAltchaTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IAltchaTaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
     ): Promise<number> => {
         const { proxy, ...rest } = task
-        const data: IAltchaTaskRequest = {
-            type: "AltchaTask",
-            ...rest,
-        }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        if (!rest.metadata)
+            warnOnce(
+                "AltchaTask without metadata sends the old AltchaTask request, which CapMonster Cloud no longer documents. Pass metadata (challenge, iterations, salt, signature); the old form will be removed in 2.0."
+            )
+        const data: IAltchaTaskRequest = rest.metadata
+            ? { type: "CustomTask", class: "altcha", ...rest }
+            : { type: "AltchaTask", ...rest }
+        const [proxyData] = rest.metadata
+            ? this.isProxyTask(data, proxy)
+            : this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -55,19 +70,74 @@ export class AltchaTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IAltchaTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IAltchaTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IAltchaTaskResponse>(taskId, timeout)
+}
+
+interface IAltchaTaskRequestMetadata {
+    /**
+     * Unique task identifier obtained from the website
+     */
+    challenge: string
+    /**
+     * Number of iterations (the "maxnumber" value)
+     */
+    iterations: string
+    /**
+     * Salt obtained from the site, used for hash generation
+     */
+    salt: string
+    /**
+     * Digital signature of the request
+     */
+    signature: string
 }
 
 interface IAltchaTaskRequest extends ITask {
-    type: "AltchaTask" | "AltchaTaskProxyless"
+    type: "CustomTask" | "AltchaTask" | "AltchaTaskProxyless"
+    class?: "altcha"
     /**
      * Address of the page where the captcha is solved
      */
     websiteURL: string
     /**
-     * Altcha website key
+     * Altcha website key. The API expects it, and it may be an empty string.
      */
     websiteKey: string
+    /**
+     * Altcha challenge data. Without it, the old `AltchaTask` request is sent
+     * (deprecated since v1.1.0, will be removed in 2.0).
+     * @see {@link IAltchaTaskRequestMetadata}
+     * @since v1.1.0
+     */
+    metadata?: IAltchaTaskRequestMetadata
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface IAltchaTaskResponse extends ITaskSolution {}
+interface IAltchaTaskResponse extends ITaskSolution {
+    /**
+     * Returned for the documented (metadata) form
+     * @since v1.1.0
+     */
+    data?: {
+        token: string
+        number: number
+    }
+}

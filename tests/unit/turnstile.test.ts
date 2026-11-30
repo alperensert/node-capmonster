@@ -60,7 +60,7 @@ describe("TurnstileTask - Unit", () => {
             websiteKey: "0x4AAA",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("TurnstileTaskProxyless")
+        expect(sentData.task.type).toBe("TurnstileTask")
     })
 
     test("createWithTask sends Cloudflare Challenge params with proxy", async () => {

@@ -1,7 +1,7 @@
 ---
 label: Callback URL
 icon: bell
-order: 79
+order: 69
 ---
 
 # Callback URL

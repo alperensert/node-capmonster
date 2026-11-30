@@ -28,7 +28,7 @@ export class MtCaptchaTask extends UAProxy {
     ): Promise<number> => {
         const { proxy, ...rest } = task
         const data: IMtCaptchaTaskRequest = {
-            type: "MtCaptchaTask",
+            type: "MTCaptchaTask",
             ...rest,
         }
         const [proxyData] = this.isProxyTask(data, proxy)
@@ -55,10 +55,30 @@ export class MtCaptchaTask extends UAProxy {
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
         this._joinTaskResult<IMtCaptchaTaskResponse>(taskId, timeout)
+
+    /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IMtCaptchaTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IMtCaptchaTaskResponse>(taskId, timeout)
 }
 
 interface IMtCaptchaTaskRequest extends ITask {
-    type: "MtCaptchaTask" | "MtCaptchaTaskProxyless"
+    type: "MTCaptchaTask"
     /**
      * Address of the page where the captcha is solved
      */
@@ -67,6 +87,16 @@ interface IMtCaptchaTaskRequest extends ITask {
      * MTCaptcha website key (sitekey)
      */
     websiteKey: string
+    /**
+     * The action parameter passed as "act" and shown when validating the token
+     * @since v1.1.0
+     */
+    pageAction?: string
+    /**
+     * true if the captcha is invisible (has a hidden confirmation field)
+     * @since v1.1.0
+     */
+    isInvisible?: boolean
 }
 
 interface IMtCaptchaTaskResponse extends ITaskSolution {

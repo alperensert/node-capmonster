@@ -40,7 +40,7 @@ describe("AmazonTask - Unit", () => {
         expect(task.cookieSolution).toBe(true)
     })
 
-    test("createWithTask sends AmazonTaskProxyless without proxy", async () => {
+    test("createWithTask sends AmazonTask without proxy", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 400 },
         })
@@ -50,7 +50,7 @@ describe("AmazonTask - Unit", () => {
             captchaScript: "https://example.com/captcha.js",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("AmazonTaskProxyless")
+        expect(sentData.task.type).toBe("AmazonTask")
     })
 
     test("createWithTask sends AmazonTask with proxy", async () => {
