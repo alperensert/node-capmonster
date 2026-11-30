@@ -102,7 +102,7 @@ describe("Per-task proxy - Pattern A (standard tasks)", () => {
         expect(sentData.task.proxyAddress).toBe("global.proxy")
     })
 
-    test("Proxyless when neither per-task nor global proxy", async () => {
+    test("no Proxyless suffix when neither per-task nor global proxy", async () => {
         mockPost.mockResolvedValueOnce({
             data: { errorId: 0, taskId: 5 },
         })
@@ -111,7 +111,7 @@ describe("Per-task proxy - Pattern A (standard tasks)", () => {
             websiteKey: "key",
         })
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("RecaptchaV2TaskProxyless")
+        expect(sentData.task.type).toBe("RecaptchaV2Task")
         expect(sentData.task.proxyType).toBeUndefined()
     })
 

@@ -341,6 +341,11 @@ export class UAProxy extends CapmonsterClient {
         return [data, false]
     }
 
+    /**
+     * Adds the task's proxy, or the global one, to the task data.
+     * The task type is left as it is: the API takes the proxy as optional
+     * fields of the same type, so no "Proxyless" suffix is added (since v1.1.0).
+     */
     protected isProxyTask = <T extends ITask>(
         data: T,
         taskProxy?: ProxyConfig
@@ -359,9 +364,7 @@ export class UAProxy extends CapmonsterClient {
             }
             return [dataWithProxy, true]
         }
-        const d = data
-        d.type += "Proxyless"
-        return [d, false]
+        return [data, false]
     }
 
     protected resolveProxy = (taskProxy?: ProxyConfig): IProxyTaskRequest => {

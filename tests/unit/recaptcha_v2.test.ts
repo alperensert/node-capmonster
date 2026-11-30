@@ -42,7 +42,7 @@ describe("RecaptchaV2Task - Unit", () => {
         })
         expect(taskId).toBe(12345)
         const sentData = mockPost.mock.calls[0][1]
-        expect(sentData.task.type).toBe("RecaptchaV2TaskProxyless")
+        expect(sentData.task.type).toBe("RecaptchaV2Task")
         expect(sentData.task.type).not.toContain("NoCaptcha")
     })
 

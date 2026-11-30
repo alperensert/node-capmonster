@@ -89,9 +89,9 @@ const taskId2 = await client.createWithTask({
 })
 ```
 
-### Without proxy (Proxyless)
+### Without proxy
 
-If you omit the `proxy` field, CapMonster Cloud uses built-in proxies:
+If you omit the `proxy` field, CapMonster Cloud uses built-in proxies. The task type is sent as it is, without a `Proxyless` suffix (since v1.1.0; the API takes the proxy as optional fields of the same type):
 
 ```ts
 const task = client.task({
@@ -156,7 +156,7 @@ When both per-task and global proxy are set, per-task proxy takes precedence:
 
 1. **Per-task proxy** — if `proxy` is provided in the task config
 2. **Global proxy** — if `setGlobalProxy` was called and no per-task proxy
-3. **Proxyless** — if neither is set (uses CapMonster Cloud built-in proxies)
+3. **No proxy** — if neither is set (uses CapMonster Cloud built-in proxies)
 
 ---
 

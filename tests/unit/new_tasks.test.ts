@@ -15,7 +15,7 @@ import {
     TenDITask,
 } from "../../src"
 
-// Pattern A tasks: extend UAProxy, websiteURL + websiteKey, support proxy with Proxyless suffix
+// Pattern A tasks: extend UAProxy, websiteURL + websiteKey, optional proxy
 const patternATasks = [
     { name: "AltchaTask", Class: AltchaTask, type: "AltchaTask" },
     { name: "BasiliskTask", Class: BasiliskTask, type: "BasiliskTask" },
@@ -57,7 +57,7 @@ for (const { name, Class, type } of patternATasks) {
             expect(task.websiteKey).toBe("site-key-123")
         })
 
-        test(`createWithTask sends ${type}Proxyless without proxy`, async () => {
+        test(`createWithTask sends ${type} without proxy`, async () => {
             mockPost.mockResolvedValueOnce({
                 data: { errorId: 0, taskId: 100 },
             })
@@ -66,7 +66,7 @@ for (const { name, Class, type } of patternATasks) {
                 websiteKey: "site-key-123",
             })
             const sentData = mockPost.mock.calls[0][1]
-            expect(sentData.task.type).toBe(`${type}Proxyless`)
+            expect(sentData.task.type).toBe(type)
         })
 
         test(`createWithTask sends ${type} with per-task proxy`, async () => {
