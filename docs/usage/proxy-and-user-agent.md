@@ -1,7 +1,7 @@
 ---
 label: Proxy & User Agent
 icon: globe
-order: 80
+order: 70
 ---
 
 # Proxy & User Agent

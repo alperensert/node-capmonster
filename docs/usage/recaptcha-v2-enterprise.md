@@ -33,6 +33,7 @@ console.log(result.gRecaptchaResponse)
 | `websiteURL` | string | Yes | Page URL with the captcha |
 | `websiteKey` | string | Yes | Site key |
 | `pageAction` | string | No | Action parameter (e.g. `login_test`) |
+| `minScore` | number | No | Minimum score, from 0.1 to 0.9. *Since v1.1.0* |
 | `enterprisePayload` | string | No | Additional params for `grecaptcha.enterprise.render` |
 | `apiDomain` | string | No | Domain for reCAPTCHA loading (e.g. `www.recaptcha.net`) |
 | `cookies` | string | No | Format: `name1=val1; name2=val2` |

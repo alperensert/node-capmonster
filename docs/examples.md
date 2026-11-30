@@ -115,6 +115,24 @@ const poll = setInterval(async () => {
 
 ---
 
+## Task cost
+
+*Since v1.1.0.* The `*Detailed` methods return the status, the solution and the cost (USD) the API reports:
+
+```ts
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResultDetailed(taskId)
+
+console.log(result.solution.gRecaptchaResponse)
+console.log(result.cost) // e.g. 0.0006
+
+// Non-blocking
+const current = await client.getTaskResultDetailed(taskId)
+if (current.status === "ready") console.log(current.solution, current.cost)
+```
+
+---
+
 ## Custom timeout
 
 ```ts
@@ -691,7 +709,40 @@ const result = await client.joinTaskResult(taskId)
 console.log(result.answer) // [true, false]
 ```
 
-### FunCaptcha images
+### Recognition task with an argument
+
+```ts
+const task = client.task({
+    class: "recognition",
+    imagesBase64: images, // 9 images for bls_3x3
+    metadata: {
+        Task: "bls_3x3",
+        TaskArgument: "123",
+    },
+})
+
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResult<boolean[]>(taskId)
+```
+
+### Audio recognition
+
+```ts
+const audio = await client.prepareImageFromLocal("/path/to/audio.wav")
+
+const task = client.task({
+    class: "recognition",
+    imagesBase64: [audio],
+    metadata: { Task: "bills_audio" }, // PayloadType "Audio" is added for you
+})
+
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResult<number[]>(taskId)
+```
+
+### FunCaptcha images (deprecated)
+
+`class: "funcaptcha"` is no longer in the CapMonster Cloud docs; it still sends the request, with a warning.
 
 ```ts
 const task = client.task({
@@ -716,4 +767,53 @@ const task = client.task({
         Task: "Select all images with traffic lights",
     },
 })
+```
+
+---
+
+## Hunt
+
+### With the meta token and proxy
+
+```ts
+import { HuntTask } from "node-capmonster"
+
+const client = new HuntTask("<api_key>")
+
+const taskId = await client.createWithTask({
+    websiteURL: "https://example.com/login",
+    metadata: {
+        apiGetLib: "https://example.com/hd-api/external/apps/<app-hash>/api.js",
+        data: "<meta.token from the site's error response>",
+    },
+    proxy: {
+        proxyType: "http",
+        proxyAddress: "1.2.3.4",
+        proxyPort: 8080,
+    },
+})
+const result = await client.joinTaskResult(taskId)
+```
+
+---
+
+## Alibaba
+
+### With punishUrl and cookies
+
+```ts
+import { AlibabaTask } from "node-capmonster"
+
+const client = new AlibabaTask("<api_key>")
+
+const taskId = await client.createWithTask({
+    websiteURL: "https://example.com",
+    metadata: {
+        punishUrl: "https://example.com/punish?x5secdata=...",
+        cookieRequired: true,
+    },
+})
+const result = await client.joinTaskResult(taskId)
+
+console.log(result.data.tokens, result.domains)
 ```

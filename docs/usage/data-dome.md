@@ -6,7 +6,7 @@ order: 91
 
 # Data Dome
 
-Solve DataDome captcha challenges. **Proxy is required.**
+Solve DataDome captcha challenges. **Proxy is required**; without one the task is still sent, with a warning.
 
 ## Basic usage
 
@@ -40,9 +40,11 @@ console.log(result.domains)
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `websiteURL` | string | Yes | Main page URL (not captcha URL) |
-| `metadata.htmlPageBase64` | string | Yes | Base64-encoded HTML of the 403 page |
+| `metadata.htmlPageBase64` | string | No | Base64-encoded HTML of the 403 page |
 | `metadata.captchaUrl` | string | Yes | Full DataDome captcha page URL |
 | `metadata.datadomeCookie` | string | Yes | `datadome` cookie value |
+| `metadata.datadomeVersion` | string | No | `"new"` for the updated method (i.js and c.js); legacy i.js-only without it. *Since v1.1.0* |
+| `proxy` | ProxyConfig | **Yes** | See [Proxy & User Agent](/usage/proxy-and-user-agent/) |
 
 ## Response
 
