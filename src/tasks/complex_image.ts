@@ -61,7 +61,7 @@ export class ComplexImageTask extends UAProxy {
      * @also see {@link getTaskResult}
      */
     public joinTaskResult = async (taskId: number, timeout?: number) =>
-        this._joinTaskResult<IComplexImageTaskRequest>(taskId, timeout)
+        this._joinTaskResult<IComplexImageTaskResponse>(taskId, timeout)
 
     /**
      * Prepare image from local drive for {@link task} or {@link createWithTask}
