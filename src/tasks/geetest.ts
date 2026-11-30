@@ -16,7 +16,7 @@ export class GeeTestTask extends UAProxy {
      * @since v0.4
      */
     public task = (
-        task: Omit<IGeeTestTaskRequest, "type"> & {
+        task: Omit<IGeeTestTaskRequest, "type" | "version"> & {
             proxy?: ProxyConfig
         }
     ) => task
@@ -28,13 +28,14 @@ export class GeeTestTask extends UAProxy {
      * @since v0.4
      */
     public createWithTask = async (
-        task: Omit<IGeeTestTaskRequest, "type"> & {
+        task: Omit<IGeeTestTaskRequest, "type" | "version"> & {
             proxy?: ProxyConfig
         }
     ): Promise<number> => {
         const { proxy, ...rest } = task
         const data: IGeeTestTaskRequest = {
             type: "GeeTestTask",
+            version: 3,
             ...rest,
         }
         const [proxyData] = this.isProxyTask(data, proxy)
@@ -85,6 +86,11 @@ export class GeeTestTask extends UAProxy {
 
 interface IGeeTestTaskRequest extends ITask {
     type: "GeeTestTask" | "GeeTestTaskProxyless"
+    /**
+     * GeeTest version, always 3 for this task. See {@link GeeTestV4Task} for version 4.
+     * @since v1.1.0
+     */
+    version: 3
     /**
      * Address of the page on which the captcha is recognized
      */

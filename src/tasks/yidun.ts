@@ -87,6 +87,33 @@ interface IYidunTaskRequest extends ITask {
      * Yidun website key (captchaId)
      */
     websiteKey: string
+    /**
+     * Full URL of the JavaScript file that loads the captcha.
+     * Recommended if the site uses `challenge`, `hcg` or `hct`.
+     * @since v1.1.0
+     */
+    yidunGetLib?: string
+    /**
+     * Subdomain of a custom Yidun API server (without https://), often used
+     * by the Enterprise version. Must differ from c.dun.163.com and c-v6.dun.163.com.
+     * @since v1.1.0
+     */
+    yidunApiServerSubdomain?: string
+    /**
+     * Identifier of the current captcha (Enterprise version)
+     * @since v1.1.0
+     */
+    challenge?: string
+    /**
+     * Captcha hash used in the request (Enterprise version)
+     * @since v1.1.0
+     */
+    hcg?: string
+    /**
+     * Numeric timestamp (Enterprise version)
+     * @since v1.1.0
+     */
+    hct?: number
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface

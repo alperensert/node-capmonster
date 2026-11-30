@@ -1,4 +1,10 @@
-import { ITask, ITaskSolution, UAProxy } from "../capmonster"
+import {
+    IProxyTaskRequest,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+} from "../capmonster"
 
 export class TenDITask extends UAProxy {
     /**
@@ -14,7 +20,11 @@ export class TenDITask extends UAProxy {
      * @param task {@link ITenDITaskRequest}
      * @returns Only the task you created {@link ITenDITaskRequest}
      */
-    public task = (task: Omit<ITenDITaskRequest, "type" | "class">) => task
+    public task = (
+        task: Omit<ITenDITaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
+    ) => task
 
     /**
      * Creates a TenDITask for solving
@@ -22,12 +32,16 @@ export class TenDITask extends UAProxy {
      * @returns ID of the created task
      */
     public createWithTask = async (
-        task: Omit<ITenDITaskRequest, "type" | "class">
+        task: Omit<ITenDITaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
     ): Promise<number> => {
+        const { proxy, ...rest } = task
         const data: ITenDITaskRequest = {
             type: "CustomTask",
             class: "TenDI",
-            ...task,
+            ...rest,
+            ...this.resolveProxy(proxy),
         }
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)
@@ -74,7 +88,21 @@ export class TenDITask extends UAProxy {
         this._joinTaskResultDetailed<ITenDITaskResponse>(taskId, timeout)
 }
 
-interface ITenDITaskRequest extends ITask {
+interface ITenDITaskRequestMetaData {
+    /**
+     * Link to the captcha script, usually named `TCaptcha.js` or `TCaptcha-global.js`
+     * (`TJNCaptcha*.js` or `TJCaptcha*.js` for the second version)
+     * @since v1.1.0
+     */
+    captchaUrl?: string
+    /**
+     * The Aid value, obtained from the target website before creating the task
+     * @since v1.1.0
+     */
+    aidEncrypted?: string
+}
+
+interface ITenDITaskRequest extends ITask, IProxyTaskRequest {
     type: "CustomTask"
     class: "TenDI"
     /**
@@ -86,6 +114,11 @@ interface ITenDITaskRequest extends ITask {
      * You can take it from an html page with a captcha or from traffic (see description below).
      */
     websiteKey: string
+    /**
+     * @see {@link ITenDITaskRequestMetaData}
+     * @since v1.1.0
+     */
+    metadata?: ITenDITaskRequestMetaData
 }
 
 interface ITenDITaskResponse extends ITaskSolution {

@@ -1,4 +1,11 @@
-import { UAProxy, ITask, ITaskSolution, ProxyConfig } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class FuncaptchaTask extends UAProxy {
     /**
@@ -37,7 +44,12 @@ export class FuncaptchaTask extends UAProxy {
             type: "FunCaptchaTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        if (!hasProxy) warnProxyRequired("FuncaptchaTask")
+        if (!rest.websitePublicKey)
+            warnOnce(
+                "FuncaptchaTask: CapMonster Cloud requires websitePublicKey, but none was given. The task may fail."
+            )
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }

@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    IProxyTaskRequest,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class ImpervaTask extends UAProxy {
     /**
@@ -38,6 +45,7 @@ export class ImpervaTask extends UAProxy {
             ...rest,
             ...this.resolveProxy(proxy),
         }
+        if (data.proxyType === undefined) warnProxyRequired("ImpervaTask")
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)
     }
@@ -93,12 +101,12 @@ interface IImpervaTaskRequestMetaData {
      */
     incapsulaCookies: string
     /**
-     * Reese84 URL endpoint
+     * Reese84 URL endpoint, if the site uses it. Optional since v1.1.0.
      */
-    reese84UrlEndpoint: string
+    reese84UrlEndpoint?: string
 }
 
-interface IImpervaTaskRequest extends ITask {
+interface IImpervaTaskRequest extends ITask, IProxyTaskRequest {
     type: "CustomTask"
     class: "Imperva"
     /**

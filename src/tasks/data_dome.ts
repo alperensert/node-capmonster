@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    IProxyTaskRequest,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnProxyRequired,
+} from "../capmonster"
 
 /**
  * DataDomeTask class for handling data dome captchas
@@ -42,6 +49,7 @@ export class DataDomeTask extends UAProxy {
             ...rest,
             ...this.resolveProxy(proxy),
         }
+        if (data.proxyType === undefined) warnProxyRequired("DataDomeTask")
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)
     }
@@ -105,9 +113,15 @@ interface IDataDomeTaskRequestMetaData {
      * in the Set-Cookie request header: "datadome=..."
      */
     datadomeCookie: string
+    /**
+     * Solving method version. "new" uses the updated method that supports both
+     * the i.js and c.js scripts; without it, the legacy i.js-only method is used.
+     * @since v1.1.0
+     */
+    datadomeVersion?: "new" | string
 }
 
-interface IDataDomeTaskRequest extends ITask {
+interface IDataDomeTaskRequest extends ITask, IProxyTaskRequest {
     type: "CustomTask"
     class: "DataDome"
     /**

@@ -100,6 +100,11 @@ interface IRecaptchaV2ETaskRequest extends ITask {
      */
     pageAction?: string
     /**
+     * Minimum score the token must reach, a value between 0.1 and 0.9.
+     * @since v1.1.0
+     */
+    minScore?: number
+    /**
      * Some implementations of the reCAPTCHA Enterprise
      * widget may contain additional parameters that are passed to
      * the “grecaptcha.enterprise.render” method along with the sitekey.
