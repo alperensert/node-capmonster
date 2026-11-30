@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.0](https://github.com/alperensert/node-capmonster/compare/node-capmonster-v1.0.0...node-capmonster-v1.1.0) (2026-11-30)
+
+
+### Features
+
+* sync with the current CapMonster Cloud API (1.1, no breaking changes) ([#84](https://github.com/alperensert/node-capmonster/issues/84)) ([75b64d0](https://github.com/alperensert/node-capmonster/commit/75b64d01867f03c56dcbfd99fca8686b65697b80))
+
+
+### Bug Fixes
+
+* **ci:** fix docs deployment permissions and branch ([9391923](https://github.com/alperensert/node-capmonster/commit/93919231d8f17132b399e1d406d6b2311a8cd06a))
+
 ## [1.0.0](https://github.com/alperensert/node-capmonster/compare/node-capmonster-v0.4.5...node-capmonster-v1.0.0) (2026-03-16)
 
 
