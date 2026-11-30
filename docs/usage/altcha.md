@@ -48,4 +48,5 @@ console.log(result)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `(solution)` | object | The solution object returned by the API |
+| `data.token` | string | Solution token |
+| `data.number` | number | The solved number |

@@ -50,7 +50,7 @@ console.log(result)
 
 | Field | Type | Description |
 |-------|------|-------------|
-| `(solution)` | object | The solution object returned by the API |
+| `data.token` | string | Solution token |
 
 !!!warning
 `createWithTask` throws a `CapmonsterError` (`ERROR_INVALID_TASK_DATA`) if `metadata` is given without a proxy, or with both `data` and `widgetUrl`.

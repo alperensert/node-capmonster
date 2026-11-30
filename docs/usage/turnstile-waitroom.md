@@ -40,7 +40,7 @@ console.log(result.cf_clearance)
 | `websiteURL` | string | Yes | Page URL |
 | `websiteKey` | string | Yes | Turnstile site key |
 | `htmlPageBase64` | string | Yes | The waiting room page, base64-encoded |
-| `userAgent` | string | Yes | User-Agent the page was loaded with |
+| `userAgent` | string | Yes | User-Agent the page was loaded with (a client-wide `setUserAgent` value replaces it); the SDK warns without one |
 | `proxy` | ProxyConfig | **Yes** | See [Proxy & User Agent](/usage/proxy-and-user-agent/) |
 
 ## Response

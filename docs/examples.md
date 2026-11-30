@@ -206,7 +206,7 @@ const client = new RecaptchaV2EnterpriseTask("<api_key>")
 const task = client.task({
     websiteURL: "https://example.com",
     websiteKey: "6Lcg7CMUAAAAANphynKgn9YAgA4tQ2KI_iqRyTwd",
-    enterprisePayload: '{"s": "SOME_ADDITIONAL_TOKEN"}',
+    enterprisePayload: { s: "SOME_ADDITIONAL_TOKEN" },
     apiDomain: "www.recaptcha.net",
 })
 
@@ -815,5 +815,6 @@ const taskId = await client.createWithTask({
 })
 const result = await client.joinTaskResult(taskId)
 
-console.log(result.data.tokens, result.domains)
+// With punishUrl the solution holds only the cookies
+console.log(result.domains)
 ```

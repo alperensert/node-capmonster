@@ -44,7 +44,7 @@ order: 100
 - New tasks: Alibaba, Friendly Captcha, FengkongCloud, ARCaptcha, HeyTap, Proton, reCAPTCHA v3 Enterprise, and Complex Image recognition tasks.
 - Task cost: `getTaskResultDetailed` and `joinTaskResultDetailed` return the status, solution and `cost`.
 - Altcha, Hunt, TSPD and the Cloudflare waiting room send the requests the current API documents when you pass their new fields; the old forms still work, with a deprecation warning.
-- Basilisk and MTCaptcha send the documented task types, and no task type gets a `Proxyless` suffix any more.
+- Basilisk and MTCaptcha send the documented task types, and documented task types no longer get a `Proxyless` suffix (deprecated forms keep the 1.0 request).
 - New fields: TenDI `metadata` and proxy, DataDome `datadomeVersion`, reCAPTCHA v2 Enterprise `minScore`, Yidun Enterprise fields, MTCaptcha `pageAction` and `isInvisible`.
 
 ---

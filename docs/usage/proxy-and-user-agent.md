@@ -91,7 +91,7 @@ const taskId2 = await client.createWithTask({
 
 ### Without proxy
 
-If you omit the `proxy` field, CapMonster Cloud uses built-in proxies. The task type is sent as it is, without a `Proxyless` suffix (since v1.1.0; the API takes the proxy as optional fields of the same type):
+If you omit the `proxy` field, CapMonster Cloud uses built-in proxies. Since v1.1.0 the task type is sent as it is, without a `Proxyless` suffix, as the API documents it. Deprecated request forms (the old Altcha, Hunt, TSPD and Waitroom forms, `RecaptchaClickTask`, `CastleTask`) still get the suffix, exactly as in 1.0:
 
 ```ts
 const task = client.task({

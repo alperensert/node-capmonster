@@ -35,4 +35,4 @@ console.log(result.headers)
 | `websiteKey` | string | Yes | TenDI site key (`captchaAppId`) |
 | `metadata.captchaUrl` | string | No | Link to the captcha script (`TCaptcha.js`, `TCaptcha-global.js`, ...). *Since v1.1.0* |
 | `metadata.aidEncrypted` | string | No | The Aid value from the target site. *Since v1.1.0* |
-| `proxy` | ProxyConfig | No | See [Proxy & User Agent](/usage/proxy-and-user-agent/). *Since v1.1.0* |
+| `proxy` | ProxyConfig | No | Per-task proxy only; the global proxy isn't used for TenDI. *Since v1.1.0* |

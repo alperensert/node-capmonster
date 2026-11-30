@@ -77,7 +77,7 @@ const result = await client.joinTaskResult<boolean[]>(taskId)
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
 | `class` | string | Yes | `"recognition"` |
-| `imageUrls` / `imagesBase64` | string[] | One of | Images (base64 audio for `bills_audio`) |
+| `imagesBase64` | string[] | Yes | Base64 images (base64 audio for `bills_audio`) |
 | `metadata.Task` | string | Yes | `oocl_rotate_new`, `oocl_rotate_double_new`, `betpunch_3x3_rotate`, `baidu`, `bls_3x3`, `shein`, `bills_audio`, `dli`, `MathSum`, `portugal_text_find_icon` |
 | `metadata.TaskArgument` | string | For some | Required for `bls_3x3` and `portugal_text_find_icon` |
 | `metadata.PayloadType` | string | No | Set to `"Audio"` automatically for `bills_audio` |
