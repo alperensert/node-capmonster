@@ -3,17 +3,31 @@ name: 📦 Publish Package to NPM
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to publish (e.g. node-capmonster-v1.1.0)"
+        required: true
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm trusted publishing (OIDC)
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || inputs.tag }}
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-node@v4
         with:
-          node-version: "20.x"
+          node-version: "24.x"
           registry-url: "https://registry.npmjs.org"
+
+      # Staged publishing needs npm 11.15.0 or later
+      - name: Update npm
+        run: npm install -g npm@11
 
       - name: Install dependencies
         run: bun install
@@ -21,7 +35,7 @@ jobs:
       - name: Build package
         run: bun run build
 
-      - name: Publish to NPM
-        run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_ACCESS }}
+      # Stages the version; a maintainer approves it on npmjs.com
+      # (Staged Packages) or with `npm stage approve <stage-id>`.
+      - name: Stage on NPM
+        run: npm stage publish
