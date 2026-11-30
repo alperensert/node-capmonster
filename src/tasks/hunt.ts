@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    invalidTaskData,
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
 export class HuntTask extends UAProxy {
     /**
@@ -15,18 +22,46 @@ export class HuntTask extends UAProxy {
      * @returns Only the task you created {@link IHuntTaskRequest}
      */
     public task = (
-        task: Omit<IHuntTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IHuntTaskRequest, "type" | "class"> & { proxy?: ProxyConfig }
     ) => task
 
     /**
-     * Creates a Hunt captcha task for solving
+     * Creates a Hunt captcha task for solving.
+     * With `metadata`, a proxy is required.
      * @param task {@link task}
      * @returns ID of the created task
+     * @throws CapmonsterError, if `metadata` is given without a proxy,
+     * or with both `data` and `widgetUrl`
      */
     public createWithTask = async (
-        task: Omit<IHuntTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IHuntTaskRequest, "type" | "class"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        if (rest.metadata) {
+            // eslint-disable-next-line @typescript-eslint/no-unused-vars
+            const { websiteKey, ...current } = rest
+            if (rest.metadata.data && rest.metadata.widgetUrl)
+                throw invalidTaskData(
+                    "HuntTask: pass either metadata.data or metadata.widgetUrl, not both"
+                )
+            const [proxyData, hasProxy] = this.isProxyTask(
+                { type: "CustomTask", class: "HUNT", ...current },
+                proxy
+            )
+            if (!hasProxy)
+                throw invalidTaskData(
+                    "HuntTask: a proxy is required with metadata"
+                )
+            const [userAgentData] = this.isUserAgentTask(proxyData)
+            return await this._createTask(userAgentData)
+        }
+        if (!rest.websiteKey)
+            throw invalidTaskData(
+                "HuntTask: pass metadata (or the deprecated websiteKey)"
+            )
+        warnOnce(
+            "HuntTask with websiteKey sends the old HuntTask request, which CapMonster Cloud no longer documents. Pass metadata (apiGetLib, and data or widgetUrl) with a proxy; the old form will be removed in 2.0."
+        )
         const data: IHuntTaskRequest = {
             type: "HuntTask",
             ...rest,
@@ -77,16 +112,42 @@ export class HuntTask extends UAProxy {
         this._joinTaskResultDetailed<IHuntTaskResponse>(taskId, timeout)
 }
 
+interface IHuntTaskRequestMetadata {
+    /**
+     * Full URL of the api.js script on the page
+     * @example "https://example.com/hd-api/external/apps/<app-hash>/api.js"
+     */
+    apiGetLib: string
+    /**
+     * The "meta.token" value from the site's captcha error response.
+     * Pass either this or {@link widgetUrl}, not both.
+     */
+    data?: string
+    /**
+     * Address of the captcha widget (iframe) page.
+     * Pass either this or {@link data}, not both.
+     */
+    widgetUrl?: string
+}
+
 interface IHuntTaskRequest extends ITask {
-    type: "HuntTask" | "HuntTaskProxyless"
+    type: "CustomTask" | "HuntTask" | "HuntTaskProxyless"
+    class?: "HUNT"
     /**
      * Address of the page where the captcha is solved
      */
     websiteURL: string
     /**
-     * Hunt website key
+     * Hunt challenge data. A proxy is required with it.
+     * @see {@link IHuntTaskRequestMetadata}
+     * @since v1.1.0
      */
-    websiteKey: string
+    metadata?: IHuntTaskRequestMetadata
+    /**
+     * Hunt website key
+     * @deprecated since v1.1.0, the API doesn't take it. Pass `metadata` instead; will be removed in 2.0.
+     */
+    websiteKey?: string
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface

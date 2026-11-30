@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class TurnstileWaitroomTask extends UAProxy {
     /**
@@ -15,7 +22,10 @@ export class TurnstileWaitroomTask extends UAProxy {
      * @returns Only the task you created {@link ITurnstileWaitroomTaskRequest}
      */
     public task = (
-        task: Omit<ITurnstileWaitroomTaskRequest, "type"> & {
+        task: Omit<
+            ITurnstileWaitroomTaskRequest,
+            "type" | "cloudflareTaskType"
+        > & {
             proxy?: ProxyConfig
         }
     ) => task
@@ -26,16 +36,28 @@ export class TurnstileWaitroomTask extends UAProxy {
      * @returns ID of the created task
      */
     public createWithTask = async (
-        task: Omit<ITurnstileWaitroomTaskRequest, "type"> & {
+        task: Omit<
+            ITurnstileWaitroomTaskRequest,
+            "type" | "cloudflareTaskType"
+        > & {
             proxy?: ProxyConfig
         }
     ): Promise<number> => {
         const { proxy, ...rest } = task
-        const data: ITurnstileWaitroomTaskRequest = {
-            type: "TurnstileWaitroomTask",
-            ...rest,
-        }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        if (!rest.htmlPageBase64)
+            warnOnce(
+                "TurnstileWaitroomTask without htmlPageBase64 sends the old TurnstileWaitroomTask request, which CapMonster Cloud no longer documents. Pass htmlPageBase64 (and userAgent, proxy); the old form will be removed in 2.0."
+            )
+        const data: ITurnstileWaitroomTaskRequest = rest.htmlPageBase64
+            ? {
+                  type: "TurnstileTask",
+                  cloudflareTaskType: "wait_room",
+                  ...rest,
+              }
+            : { type: "TurnstileWaitroomTask", ...rest }
+        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        if (rest.htmlPageBase64 && !hasProxy)
+            warnProxyRequired("TurnstileWaitroomTask")
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -85,7 +107,11 @@ export class TurnstileWaitroomTask extends UAProxy {
 }
 
 interface ITurnstileWaitroomTaskRequest extends ITask {
-    type: "TurnstileWaitroomTask" | "TurnstileWaitroomTaskProxyless"
+    type:
+        | "TurnstileTask"
+        | "TurnstileWaitroomTask"
+        | "TurnstileWaitroomTaskProxyless"
+    cloudflareTaskType?: "wait_room"
     /**
      * Address of the page where the captcha is solved
      */
@@ -94,7 +120,25 @@ interface ITurnstileWaitroomTaskRequest extends ITask {
      * Turnstile website key
      */
     websiteKey: string
+    /**
+     * The waiting room page, encoded in base64. A proxy and `userAgent` are
+     * required with it. Without it, the old `TurnstileWaitroomTask` request is
+     * sent (deprecated, will be removed in 2.0).
+     * @since v1.1.0
+     */
+    htmlPageBase64?: string
+    /**
+     * Browser User-Agent used to get the page. A user agent set with
+     * `setUserAgent` replaces it.
+     * @since v1.1.0
+     */
+    userAgent?: string
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface ITurnstileWaitroomTaskResponse extends ITaskSolution {}
+interface ITurnstileWaitroomTaskResponse extends ITaskSolution {
+    /**
+     * Cloudflare clearance cookie
+     * @since v1.1.0
+     */
+    cf_clearance?: string
+}

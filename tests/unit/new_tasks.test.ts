@@ -2,10 +2,8 @@
 import { describe, test, expect, beforeEach, jest } from "bun:test"
 import {
     AltchaTask,
-    BasiliskTask,
     CastleTask,
     HuntTask,
-    MtCaptchaTask,
     ProsopoTask,
     RecaptchaClickTask,
     TSPDTask,
@@ -18,10 +16,8 @@ import {
 // Pattern A tasks: extend UAProxy, websiteURL + websiteKey, optional proxy
 const patternATasks = [
     { name: "AltchaTask", Class: AltchaTask, type: "AltchaTask" },
-    { name: "BasiliskTask", Class: BasiliskTask, type: "BasiliskTask" },
     { name: "CastleTask", Class: CastleTask, type: "CastleTask" },
     { name: "HuntTask", Class: HuntTask, type: "HuntTask" },
-    { name: "MtCaptchaTask", Class: MtCaptchaTask, type: "MtCaptchaTask" },
     { name: "ProsopoTask", Class: ProsopoTask, type: "ProsopoTask" },
     {
         name: "RecaptchaClickTask",

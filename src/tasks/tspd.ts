@@ -1,4 +1,11 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+    warnProxyRequired,
+} from "../capmonster"
 
 export class TSPDTask extends UAProxy {
     /**
@@ -15,7 +22,7 @@ export class TSPDTask extends UAProxy {
      * @returns Only the task you created {@link ITSPDTaskRequest}
      */
     public task = (
-        task: Omit<ITSPDTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<ITSPDTaskRequest, "type" | "class"> & { proxy?: ProxyConfig }
     ) => task
 
     /**
@@ -24,14 +31,18 @@ export class TSPDTask extends UAProxy {
      * @returns ID of the created task
      */
     public createWithTask = async (
-        task: Omit<ITSPDTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<ITSPDTaskRequest, "type" | "class"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
-        const data: ITSPDTaskRequest = {
-            type: "TSPDTask",
-            ...rest,
-        }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        if (!rest.metadata)
+            warnOnce(
+                "TSPDTask without metadata sends the old TSPDTask request, which CapMonster Cloud no longer documents. Pass metadata (tspdCookie, htmlPageBase64); the old form will be removed in 2.0."
+            )
+        const data: ITSPDTaskRequest = rest.metadata
+            ? { type: "CustomTask", class: "tspd", ...rest }
+            : { type: "TSPDTask", ...rest }
+        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        if (rest.metadata && !hasProxy) warnProxyRequired("TSPDTask")
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -77,16 +88,36 @@ export class TSPDTask extends UAProxy {
         this._joinTaskResultDetailed<ITSPDTaskResponse>(taskId, timeout)
 }
 
+interface ITSPDTaskRequestMetadata {
+    /**
+     * Cookies obtained on the TSPD challenge page
+     */
+    tspdCookie: string
+    /**
+     * The whole TSPD challenge page, encoded in base64
+     */
+    htmlPageBase64: string
+}
+
 interface ITSPDTaskRequest extends ITask {
-    type: "TSPDTask" | "TSPDTaskProxyless"
+    type: "CustomTask" | "TSPDTask" | "TSPDTaskProxyless"
+    class?: "tspd"
     /**
      * Address of the page where the captcha is solved
      */
     websiteURL: string
     /**
      * TSPD website key
+     * @deprecated since v1.1.0, the API doesn't take it. Pass `metadata` instead; will be removed in 2.0.
      */
-    websiteKey: string
+    websiteKey?: string
+    /**
+     * TSPD challenge data. A proxy is required with it. Without it, the old
+     * `TSPDTask` request is sent (deprecated, will be removed in 2.0).
+     * @see {@link ITSPDTaskRequestMetadata}
+     * @since v1.1.0
+     */
+    metadata?: ITSPDTaskRequestMetadata
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface

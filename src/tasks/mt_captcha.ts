@@ -28,7 +28,7 @@ export class MtCaptchaTask extends UAProxy {
     ): Promise<number> => {
         const { proxy, ...rest } = task
         const data: IMtCaptchaTaskRequest = {
-            type: "MtCaptchaTask",
+            type: "MTCaptchaTask",
             ...rest,
         }
         const [proxyData] = this.isProxyTask(data, proxy)
@@ -78,7 +78,7 @@ export class MtCaptchaTask extends UAProxy {
 }
 
 interface IMtCaptchaTaskRequest extends ITask {
-    type: "MtCaptchaTask" | "MtCaptchaTaskProxyless"
+    type: "MTCaptchaTask"
     /**
      * Address of the page where the captcha is solved
      */
@@ -87,6 +87,16 @@ interface IMtCaptchaTaskRequest extends ITask {
      * MTCaptcha website key (sitekey)
      */
     websiteKey: string
+    /**
+     * The action parameter passed as "act" and shown when validating the token
+     * @since v1.1.0
+     */
+    pageAction?: string
+    /**
+     * true if the captcha is invisible (has a hidden confirmation field)
+     * @since v1.1.0
+     */
+    isInvisible?: boolean
 }
 
 interface IMtCaptchaTaskResponse extends ITaskSolution {

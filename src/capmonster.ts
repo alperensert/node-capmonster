@@ -389,6 +389,45 @@ export class UAProxy extends CapmonsterClient {
     }
 }
 
+const shownWarnings = new Set<string>()
+
+/**
+ * Writes a warning once per process, so repeated task creation
+ * doesn't flood the logs.
+ * @internal
+ */
+export const warnOnce = (message: string): void => {
+    if (shownWarnings.has(message)) return
+    shownWarnings.add(message)
+    console.warn(message)
+}
+
+/**
+ * Resets the warnings shown by {@link warnOnce}. Used by tests.
+ * @internal
+ */
+export const resetWarnings = (): void => shownWarnings.clear()
+
+/**
+ * Warns that a task is sent without the proxy the API documents as required.
+ * @internal
+ */
+export const warnProxyRequired = (taskName: string): void =>
+    warnOnce(
+        `${taskName}: CapMonster Cloud requires a proxy for this task, but none was given. The task may fail; pass "proxy" to task() or createWithTask().`
+    )
+
+/**
+ * Builds the error thrown when task data is rejected before it is sent.
+ * @internal
+ */
+export const invalidTaskData = (description: string): CapmonsterError =>
+    new CapmonsterError({
+        errorId: -1,
+        errorCode: "ERROR_INVALID_TASK_DATA",
+        errorDescription: description,
+    })
+
 type WithRequired<T, K extends keyof T> = T & { [P in K]-?: T[P] }
 type PartialBy<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>
 

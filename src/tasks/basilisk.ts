@@ -15,7 +15,9 @@ export class BasiliskTask extends UAProxy {
      * @returns Only the task you created {@link IBasiliskTaskRequest}
      */
     public task = (
-        task: Omit<IBasiliskTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IBasiliskTaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
     ) => task
 
     /**
@@ -24,11 +26,14 @@ export class BasiliskTask extends UAProxy {
      * @returns ID of the created task
      */
     public createWithTask = async (
-        task: Omit<IBasiliskTaskRequest, "type"> & { proxy?: ProxyConfig }
+        task: Omit<IBasiliskTaskRequest, "type" | "class"> & {
+            proxy?: ProxyConfig
+        }
     ): Promise<number> => {
         const { proxy, ...rest } = task
         const data: IBasiliskTaskRequest = {
-            type: "BasiliskTask",
+            type: "CustomTask",
+            class: "Basilisk",
             ...rest,
         }
         const [proxyData] = this.isProxyTask(data, proxy)
@@ -78,7 +83,8 @@ export class BasiliskTask extends UAProxy {
 }
 
 interface IBasiliskTaskRequest extends ITask {
-    type: "BasiliskTask" | "BasiliskTaskProxyless"
+    type: "CustomTask"
+    class: "Basilisk"
     /**
      * Address of the page where the captcha is solved
      */
