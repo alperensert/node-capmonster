@@ -154,7 +154,12 @@ export class CapmonsterClient {
 
     protected _getTaskResult = async <T extends ITaskSolution>(
         taskId: number
-    ): Promise<T | null> => {
+    ): Promise<T | null> =>
+        (await this._getTaskResultDetailed<T>(taskId)).solution
+
+    protected _getTaskResultDetailed = async <T extends ITaskSolution>(
+        taskId: number
+    ): Promise<TaskResult<T>> => {
         const requestData: Omit<IRequest, "callbackUrl"> = {
             clientKey: this.clientKey,
             taskId: taskId,
@@ -163,18 +168,30 @@ export class CapmonsterClient {
             WithRequired<ITaskResponse<T>, "status">
         >(CapmonsterClient.taskResultUrl, requestData)
         this.checkResponse(data)
-        return this.isReady(data) ? data.solution : null
+        const ready = this.isReady(data)
+        return {
+            status: data.status,
+            solution: ready ? data.solution : null,
+            cost: data.cost,
+        }
     }
 
     protected _joinTaskResult = async <T extends ITaskSolution>(
         taskId: number,
         timeout?: number
-    ) => {
+    ): Promise<T> =>
+        (await this._joinTaskResultDetailed<T>(taskId, timeout)).solution
+
+    protected _joinTaskResultDetailed = async <T extends ITaskSolution>(
+        taskId: number,
+        timeout?: number
+    ): Promise<TaskResult<T> & { solution: T }> => {
         const _timeout =
             timeout && timeout <= 300 && timeout > 0 ? timeout : this.timeout
         for (let i = 0; i <= _timeout + 1; i += 2) {
-            const result = await this._getTaskResult<T>(taskId)
-            if (result !== null) return result
+            const result = await this._getTaskResultDetailed<T>(taskId)
+            if (result.solution !== null)
+                return { ...result, solution: result.solution }
             await this.timer(2000)
         }
         throw new CapmonsterError({
@@ -420,6 +437,24 @@ export interface ITaskResponse<T extends ITaskSolution>
     extends IErrorResponse,
         Pick<IResponse, "status"> {
     solution?: T
+    cost?: number
+}
+
+/**
+ * Task result with its status and cost, as returned by the
+ * `getTaskResultDetailed` and `joinTaskResultDetailed` methods.
+ * @since v1.1.0
+ */
+export interface TaskResult<T extends ITaskSolution = ITaskSolution> {
+    status: "processing" | "ready"
+    /**
+     * Solution of the task, null while the task is processing
+     */
+    solution: T | null
+    /**
+     * Cost of the task in USD, if the API reported it
+     */
+    cost?: number
 }
 
 export interface IResponse extends IErrorResponse {

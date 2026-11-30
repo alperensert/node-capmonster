@@ -1,5 +1,5 @@
 export { CapmonsterError } from "./capmonster_error"
-export type { ProxyConfig } from "./capmonster"
+export type { ProxyConfig, TaskResult } from "./capmonster"
 export { AltchaTask } from "./tasks/altcha"
 export { AmazonTask } from "./tasks/aws_waf"
 export { BasiliskTask } from "./tasks/basilisk"

@@ -53,6 +53,26 @@ export class ImageToTextTask extends CapmonsterClient {
         this._joinTaskResult<IImageToTextTaskResponse>(taskId, timeout)
 
     /**
+     * Get task result with its status and cost.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @returns {@link TaskResult}; its solution is null while the task is processing
+     * @since v1.1.0
+     */
+    public getTaskResultDetailed = async (taskId: number) =>
+        this._getTaskResultDetailed<IImageToTextTaskResponse>(taskId)
+
+    /**
+     * Get task result with its cost. This function waits until the task is solved.
+     * @param taskId Task id which returns from {@link createWithTask} function.
+     * @param timeout (as seconds) Sets the timeout for the current execution of this function.
+     * @returns {@link TaskResult} with the solution
+     * @throws CapmonsterError, if task can't be solved in maximum time
+     * @since v1.1.0
+     */
+    public joinTaskResultDetailed = async (taskId: number, timeout?: number) =>
+        this._joinTaskResultDetailed<IImageToTextTaskResponse>(taskId, timeout)
+
+    /**
      * Prepare image from local drive for {@link task} or {@link createWithTask}
      * @param path Local image path. You should resolve
      * the path with `path.resolve` before passing the parameter..
