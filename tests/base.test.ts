@@ -77,10 +77,13 @@ describe("CapmonsterClient - reportIncorrect", () => {
         captcha = new RecaptchaV2Task(process.env.API_KEY!)
     })
 
-    test("reportIncorrectTokenCaptcha with invalid taskId throws CapmonsterError", async () => {
-        await expect(captcha.reportIncorrectTokenCaptcha(99)).rejects.toThrow(
-            CapmonsterError
-        )
+    test("reportIncorrectTokenCaptcha with invalid taskId resolves without error", async () => {
+        // The API rejected unknown taskIds for token reports until at least
+        // March 2026; it now accepts them, like image reports. The SDK still
+        // throws CapmonsterError on an error response (see tests/unit/api_methods.test.ts).
+        await expect(
+            captcha.reportIncorrectTokenCaptcha(99)
+        ).resolves.toBeUndefined()
     })
 
     test("reportIncorrectImageCaptcha with invalid taskId resolves without error", async () => {
