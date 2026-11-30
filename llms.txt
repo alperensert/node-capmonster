@@ -1,0 +1,37 @@
+﻿# node-capmonster
+
+> Capmonster.cloud module for Node.js — at least 2x cheaper, up to 30x faster than manual recognition services.
+
+- [node-capmonster](https://alperensert.github.io/node-capmonster/index.md): node-capmonster
+- [Getting Started](https://alperensert.github.io/node-capmonster/getting-started.md): Every captcha type follows the same pattern:
+- [Usage](https://alperensert.github.io/node-capmonster/usage/index.md): Detailed guides for each supported captcha type.
+- [Examples](https://alperensert.github.io/node-capmonster/examples.md): Advanced usage examples for all supported captcha types. For basic usage and parameter reference, see the individual Usage pages.
+
+## Usage
+
+- [ReCaptcha v2](https://alperensert.github.io/node-capmonster/usage/recaptcha-v2.md): Solve Google reCAPTCHA v2 challenges. Tokens are valid for 60 seconds after solving.
+- [ReCaptcha v2 Enterprise](https://alperensert.github.io/node-capmonster/usage/recaptcha-v2-enterprise.md): Solve Google reCAPTCHA v2 Enterprise challenges with additional enterprise-specific parameters.
+- [ReCaptcha v3](https://alperensert.github.io/node-capmonster/usage/recaptcha-v3.md): Solve Google reCAPTCHA v3 challenges. Always uses built-in proxies (no custom proxy support).
+- [FunCaptcha (Arkose Labs)](https://alperensert.github.io/node-capmonster/usage/funcaptcha.md): Solve FunCaptcha / Arkose Labs challenges.
+- [GeeTest](https://alperensert.github.io/node-capmonster/usage/geetest.md): Solve GeeTest v3 and v4 captcha challenges.
+- [Turnstile & Cloudflare Challenge](https://alperensert.github.io/node-capmonster/usage/turnstile.md): Solve Cloudflare Turnstile captchas and Cloudflare Challenge pages ("Just a moment...").
+- [Image to Text](https://alperensert.github.io/node-capmonster/usage/image-to-text.md): Solve image-based text captchas via OCR.
+- [AWS WAF (AmazonTask)](https://alperensert.github.io/node-capmonster/usage/aws-waf.md): Solve Amazon AWS WAF captcha challenges. Supports both standard and challenge modes.
+- [Binance](https://alperensert.github.io/node-capmonster/usage/binance.md): Solve Binance captcha challenges.
+- [Data Dome](https://alperensert.github.io/node-capmonster/usage/data-dome.md): Solve DataDome captcha challenges. Proxy is required; without one the task is still sent, with a warning.
+- [Imperva (Incapsula)](https://alperensert.github.io/node-capmonster/usage/imperva.md): Solve Imperva/Incapsula anti-bot challenges. Proxy is required; without one the task is still sent, with a warning.
+- [TenDI](https://alperensert.github.io/node-capmonster/usage/tendi.md): Solve TenDI captcha challenges.
+- [Complex Image](https://alperensert.github.io/node-capmonster/usage/complex-image.md): Solve complex image-based captchas: reCAPTCHA image grids (class: recaptcha) and recognition tasks such as rotation, grids, text and audio (class: recognition, since v1.1.0).
+- [ReCaptcha v3 Enterprise](https://alperensert.github.io/node-capmonster/usage/recaptcha-v3-enterprise.md): Solve Google reCAPTCHA v3 Enterprise. This task doesn't use a proxy. Since v1.1.0.
+- [Altcha](https://alperensert.github.io/node-capmonster/usage/altcha.md): Solve Altcha challenges. Changed in v1.1.0: pass metadata; without it the old AltchaTask request is sent with a deprecation warning.
+- [Hunt](https://alperensert.github.io/node-capmonster/usage/hunt.md): Solve Hunt captchas. Proxy is required. Changed in v1.1.0: pass metadata; the old websiteKey form still sends the old HuntTask request with a deprecation warning.
+- [TSPD](https://alperensert.github.io/node-capmonster/usage/tspd.md): Solve TSPD challenges. Proxy is required. Changed in v1.1.0: pass metadata; without it the old TSPDTask request is sent with a deprecation warning.
+- [Cloudflare Waiting Room](https://alperensert.github.io/node-capmonster/usage/turnstile-waitroom.md): Pass a Cloudflare waiting room. Proxy is required. Changed in v1.1.0: with htmlPageBase64 the documented TurnstileTask request with cloudflareTaskType: wait_room is sent; without it, the old TurnstileWaitroomTask request is sent with a deprecation warning.
+- [Alibaba (Aliyun)](https://alperensert.github.io/node-capmonster/usage/alibaba.md): Solve Alibaba Cloud (Aliyun) captchas. Since v1.1.0.
+- [Friendly Captcha](https://alperensert.github.io/node-capmonster/usage/friendly.md): Solve Friendly Captcha (V1 and V2). Since v1.1.0.
+- [Proton](https://alperensert.github.io/node-capmonster/usage/proton.md): Solve Proton captchas. Proxy is required. Since v1.1.0.
+- [FengkongCloud](https://alperensert.github.io/node-capmonster/usage/fengkongcloud.md): Solve FengkongCloud captchas. This task doesn't use a proxy. Since v1.1.0.
+- [HeyTap](https://alperensert.github.io/node-capmonster/usage/heytap.md): Solve HeyTap captchas. This task doesn't use a proxy. Since v1.1.0.
+- [ARCaptcha](https://alperensert.github.io/node-capmonster/usage/arcaptcha.md): Solve ARCaptcha. This task doesn't use a proxy. Since v1.1.0.
+- [Proxy & User Agent](https://alperensert.github.io/node-capmonster/usage/proxy-and-user-agent.md): Configure proxy and User-Agent for tasks that support them.
+- [Callback URL](https://alperensert.github.io/node-capmonster/usage/callback-url.md): Instead of polling for results, you can receive a POST callback when a task completes.

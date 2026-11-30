@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <meta name="turbo-root" content="/node-capmonster">
-    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.2.0.826962968981">
+    <meta name="turbo-cache-control" content="no-cache" data-turbo-track="reload" data-track-token="4.6.0.849354481011">
 
     <!-- See retype.com -->
-    <meta name="generator" content="Retype 4.2.0">
+    <meta name="generator" content="Retype 4.6.0">
 
     <!-- Primary Meta Tags -->
     <title>Examples</title>
@@ -17,6 +17,7 @@
 
     <!-- Canonical -->
     <link rel="canonical" href="https://alperensert.github.io/node-capmonster/examples/">
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="https://alperensert.github.io/node-capmonster/sitemap.xml">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -26,14 +27,23 @@
     <meta property="og:site_name" content="node-capmonster">
     <meta property="og:locale" content="en_US">
 
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://alperensert.github.io/node-capmonster/examples/">
+    <meta name="twitter:title" content="Examples">
+    <meta name="twitter:description" content="Advanced usage examples for all supported captcha types. For basic usage and parameter reference, see the individual Usage pages.">
+
+    <!-- Alternate Markdown -->
+    <link rel="alternate" type="text/markdown" href="https://alperensert.github.io/node-capmonster/examples.md">
+
     <script data-cfasync="false">(function(){var cl=document.documentElement.classList,ls=localStorage.getItem("retype_scheme"),hd=cl.contains("dark"),hl=cl.contains("light"),wm=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;if(ls==="dark"||(!ls&&wm&&!hd&&!hl)){cl.remove("light");cl.add("dark")}else if(ls==="light"||(!ls&&!wm&&!hd&&!hl)){cl.remove("dark");cl.add("light")}})();</script>
 
-    <link href="../resources/css/retype.css?v=4.2.0.826962968981" rel="stylesheet">
+    <link href="../resources/css/retype.css?v=4.6.0.849354481011" rel="stylesheet">
 
-    <script data-cfasync="false" src="../resources/js/config.js?v=4.2.0.826962968981" data-turbo-eval="false" defer></script>
-    <script data-cfasync="false" src="../resources/js/retype.js?v=4.2.0" data-turbo-eval="false" defer></script>
-    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.2.0.826962968981" data-turbo-eval="false" defer></script>
-    <script id="prism-js" data-cfasync="false" src="../resources/js/prism.js?v=4.2.0.826962968981" defer></script>
+    <script data-cfasync="false" src="../resources/js/config.js?v=4.6.0.849354481011" data-turbo-eval="false" defer></script>
+    <script data-cfasync="false" src="../resources/js/retype.js?v=4.6.0" data-turbo-eval="false" defer></script>
+    <script id="lunr-js" data-cfasync="false" src="../resources/js/lunr.js?v=4.6.0.849354481011" data-turbo-eval="false" defer></script>
+    <script id="prism-js" data-cfasync="false" src="../resources/js/prism.js?v=4.6.0.849354481011" defer></script>
 </head>
 <body>
     <div id="retype-app" class="relative text-base antialiased text-base-text bg-base-bg font-body">
@@ -48,7 +58,7 @@
             <!-- Logo -->
             <div class="flex items-center justify-between h-full py-2 md:w-75">
                 <div class="flex items-center px-2 md:px-6">
-                    <a id="retype-branding-logo" href="../" class="flex items-center leading-snug text-xl">
+                    <a id="retype-branding-logo" href="https://alperensert.github.io/node-capmonster/" class="flex items-center leading-snug text-xl">
                         <span class="dark:text-white font-bold line-clamp-1 md:line-clamp-2">node-capmonster</span>
                     </a><span id="retype-branding-label" class="inline-flex mt-1 px-2 py-1 ml-4 text-xs font-medium leading-none items-center rounded-md bg-branding-label-bg text-branding-label-text ring-1 ring-branding-label-border ring-inset md:inline-block">Docs</span>
                 </div>
@@ -62,20 +72,16 @@
                     <ul class="flex flex-col mb-4 md:pl-16 md:mb-0 md:flex-row md:items-center">
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../getting-started/">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="mb-px mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
-                                    <g fill="currentColor">
-                                        <path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"/>
-                                    </g>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"/>
                                 </svg>
                                 <span>Getting Started</span>
                             </a>
                         </li>
                         <li class="mr-6">
                             <a class="py-2 md:mb-0 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/alperensert/node-capmonster" target="_blank">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="mb-px mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
-                                    <g fill="currentColor">
-                                        <path d="M10.303 16.652c-2.837-.344-4.835-2.385-4.835-5.028 0-1.074.387-2.235 1.031-3.008-.279-.709-.236-2.214.086-2.837.86-.107 2.02.344 2.708.967.816-.258 1.676-.386 2.728-.386 1.053 0 1.913.128 2.686.365.666-.602 1.848-1.053 2.708-.946.3.581.344 2.085.064 2.815.688.817 1.053 1.913 1.053 3.03 0 2.643-1.998 4.641-4.877 5.006.73.473 1.224 1.504 1.224 2.686v2.235c0 .644.537 1.01 1.182.752 3.889-1.483 6.94-5.372 6.94-10.185 0-6.081-4.942-11.044-11.022-11.044-6.081 0-10.98 4.963-10.98 11.044a10.84 10.84 0 0 0 7.112 10.206c.58.215 1.139-.172 1.139-.752v-1.719a2.768 2.768 0 0 1-1.032.215c-1.418 0-2.256-.773-2.857-2.213-.237-.58-.495-.924-.989-.988-.258-.022-.344-.129-.344-.258 0-.258.43-.451.86-.451.623 0 1.16.386 1.719 1.181.43.623.881.903 1.418.903.537 0 .881-.194 1.375-.688.365-.365.645-.687.903-.902Z"/>
-                                    </g>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                    <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
                                 </svg>
                                 <span>GitHub</span>
                             </a>
@@ -131,20 +137,16 @@
                             <ul class="flex flex-wrap justify-center items-center">
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="../getting-started/">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="mb-px mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
-                                            <g fill="currentColor">
-                                                <path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"/>
-                                            </g>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                            <path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"/>
                                         </svg>
                                         <span>Getting Started</span>
                                     </a>
                                 </li>
                                 <li class="mr-6">
                                     <a class="block py-1 inline-flex items-center text-sm whitespace-nowrap transition-colors duration-200 ease-linear md:text-header-text font-header-text hover:text-header-text-hover" href="https://github.com/alperensert/node-capmonster" target="_blank">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="mb-px mr-1" width="18" height="18" viewBox="0 0 24 24" role="presentation">
-                                            <g fill="currentColor">
-                                                <path d="M10.303 16.652c-2.837-.344-4.835-2.385-4.835-5.028 0-1.074.387-2.235 1.031-3.008-.279-.709-.236-2.214.086-2.837.86-.107 2.02.344 2.708.967.816-.258 1.676-.386 2.728-.386 1.053 0 1.913.128 2.686.365.666-.602 1.848-1.053 2.708-.946.3.581.344 2.085.064 2.815.688.817 1.053 1.913 1.053 3.03 0 2.643-1.998 4.641-4.877 5.006.73.473 1.224 1.504 1.224 2.686v2.235c0 .644.537 1.01 1.182.752 3.889-1.483 6.94-5.372 6.94-10.185 0-6.081-4.942-11.044-11.022-11.044-6.081 0-10.98 4.963-10.98 11.044a10.84 10.84 0 0 0 7.112 10.206c.58.215 1.139-.172 1.139-.752v-1.719a2.768 2.768 0 0 1-1.032.215c-1.418 0-2.256-.773-2.857-2.213-.237-.58-.495-.924-.989-.988-.258-.022-.344-.129-.344-.258 0-.258.43-.451.86-.451.623 0 1.16.386 1.719 1.181.43.623.881.903 1.418.903.537 0 .881-.194 1.375-.688.365-.365.645-.687.903-.902Z"/>
-                                            </g>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="block shrink-0 mr-1.5" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+                                            <path d="M10.226 17.284c-2.965-.36-5.054-2.493-5.054-5.256 0-1.123.404-2.336 1.078-3.144-.292-.741-.247-2.314.09-2.965.898-.112 2.111.36 2.83 1.01.853-.269 1.752-.404 2.853-.404 1.1 0 1.999.135 2.807.382.696-.629 1.932-1.1 2.83-.988.315.606.36 2.179.067 2.942.72.854 1.101 2 1.101 3.167 0 2.763-2.089 4.852-5.098 5.234.763.494 1.28 1.572 1.28 2.807v2.336c0 .674.561 1.056 1.235.786 4.066-1.55 7.255-5.615 7.255-10.646C23.5 6.188 18.334 1 11.978 1 5.62 1 .5 6.188.5 12.545c0 4.986 3.167 9.12 7.435 10.669.606.225 1.19-.18 1.19-.786V20.63a2.9 2.9 0 0 1-1.078.224c-1.483 0-2.359-.808-2.987-2.313-.247-.607-.517-.966-1.034-1.033-.27-.023-.359-.135-.359-.27 0-.27.45-.471.898-.471.652 0 1.213.404 1.797 1.235.45.651.921.943 1.483.943.561 0 .92-.202 1.437-.719.382-.381.674-.718.944-.943"/>
                                         </svg>
                                         <span>GitHub</span>
                                     </a>
@@ -167,30 +169,17 @@
 <div class="flex">
     <div id="retype-main" class="min-w-0 p-4 grow md:px-16">
         <main class="relative pb-12 lg:pt-2">
-            <div class="retype-markdown" id="retype-content">
+            <div class="relative retype-markdown" id="retype-content">
                 <!-- Rendered if sidebar right is enabled -->
                 <div id="retype-sidebar-right-toggle"></div>
+                <doc-page-actions></doc-page-actions>
+
                 <!-- Page content  -->
-<doc-anchor-target id="examples" class="break-words">
-    <h1>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#examples">#</doc-anchor-trigger>
-        <span>Examples</span>
-    </h1>
-</doc-anchor-target>
+<h1 id="examples">Examples</h1>
 <p>Advanced usage examples for all supported captcha types. For basic usage and parameter reference, see the individual <a href="../usage/">Usage</a> pages.</p>
 <hr>
-<doc-anchor-target id="proxy">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#proxy">#</doc-anchor-trigger>
-        <span>Proxy</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="per-task-proxy">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#per-task-proxy">#</doc-anchor-trigger>
-        <span>Per-task proxy</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="proxy">Proxy</h2>
+<h3 id="per-task-proxy">Per-task proxy</h3>
 <div id="per-task-proxy-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { RecaptchaV2Task } from &quot;node-capmonster&quot;
 
@@ -211,12 +200,7 @@ const task = client.task({
 const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="different-proxies-per-task">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#different-proxies-per-task">#</doc-anchor-trigger>
-        <span>Different proxies per task</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="different-proxies-per-task">Different proxies per task</h3>
 <div id="different-proxies-per-task-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const client = new RecaptchaV2Task(&quot;&lt;api_key&gt;&quot;)
 
@@ -233,12 +217,7 @@ const taskId2 = await client.createWithTask({
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="error-handling">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#error-handling">#</doc-anchor-trigger>
-        <span>Error handling</span>
-    </h2>
-</doc-anchor-target>
+<h2 id="error-handling">Error handling</h2>
 <div id="error-handling-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { RecaptchaV2Task, CapmonsterError } from &quot;node-capmonster&quot;
 
@@ -262,12 +241,7 @@ try {
 }</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="report-incorrect-solution">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#report-incorrect-solution">#</doc-anchor-trigger>
-        <span>Report incorrect solution</span>
-    </h2>
-</doc-anchor-target>
+<h2 id="report-incorrect-solution">Report incorrect solution</h2>
 <div id="report-incorrect-solution-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)
@@ -279,12 +253,7 @@ await client.reportIncorrectTokenCaptcha(taskId)
 await client.reportIncorrectImageCaptcha(taskId)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="non-blocking-polling">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#non-blocking-polling">#</doc-anchor-trigger>
-        <span>Non-blocking polling</span>
-    </h2>
-</doc-anchor-target>
+<h2 id="non-blocking-polling">Non-blocking polling</h2>
 <p>Use <code translate="no" v-pre>getTaskResult</code> for manual polling instead of <code translate="no" v-pre>joinTaskResult</code>:</p>
 <div id="non-blocking-polling-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const taskId = await client.createWithTask(task)
@@ -298,12 +267,21 @@ const poll = setInterval(async () =&gt; {
 }, 3000)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="custom-timeout">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#custom-timeout">#</doc-anchor-trigger>
-        <span>Custom timeout</span>
-    </h2>
-</doc-anchor-target>
+<h2 id="task-cost">Task cost</h2>
+<p><em>Since v1.1.0.</em> The <code translate="no" v-pre>*Detailed</code> methods return the status, the solution and the cost (USD) the API reports:</p>
+<div id="task-cost-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResultDetailed(taskId)
+
+console.log(result.solution.gRecaptchaResponse)
+console.log(result.cost) // e.g. 0.0006
+
+// Non-blocking
+const current = await client.getTaskResultDetailed(taskId)
+if (current.status === &quot;ready&quot;) console.log(current.solution, current.cost)</code></pre>
+</doc-codeblock></div>
+<hr>
+<h2 id="custom-timeout">Custom timeout</h2>
 <div id="custom-timeout-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const client = new RecaptchaV2Task(&quot;&lt;api_key&gt;&quot;)
 
@@ -314,18 +292,8 @@ client.setTimeout(60)
 const result = await client.joinTaskResult(taskId, 90)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="recaptcha-v2">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#recaptcha-v2">#</doc-anchor-trigger>
-        <span>ReCaptcha v2</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="invisible-recaptcha">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#invisible-recaptcha">#</doc-anchor-trigger>
-        <span>Invisible reCAPTCHA</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="recaptcha-v2">ReCaptcha v2</h2>
+<h3 id="invisible-recaptcha">Invisible reCAPTCHA</h3>
 <div id="invisible-recaptcha-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { RecaptchaV2Task } from &quot;node-capmonster&quot;
 
@@ -340,12 +308,7 @@ const task = client.task({
 const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-cookies-and-data-s-value">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-cookies-and-data-s-value">#</doc-anchor-trigger>
-        <span>With cookies and data-s value</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-cookies-and-data-s-value">With cookies and data-s value</h3>
 <div id="with-cookies-and-data-s-value-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -357,12 +320,7 @@ const result = await client.joinTaskResult(taskId)</code></pre>
     recaptchaDataSValue: &quot;&lt;fresh_data_s_value&gt;&quot;,
 })</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-nocache">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-nocache">#</doc-anchor-trigger>
-        <span>With nocache</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-nocache">With nocache</h3>
 <p>Force a fresh token when the site rejects cached ones:</p>
 <div id="with-nocache-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
@@ -372,18 +330,8 @@ const result = await client.joinTaskResult(taskId)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="recaptcha-v2-enterprise">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#recaptcha-v2-enterprise">#</doc-anchor-trigger>
-        <span>ReCaptcha v2 Enterprise</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="with-enterprise-parameters">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-enterprise-parameters">#</doc-anchor-trigger>
-        <span>With enterprise parameters</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="recaptcha-v2-enterprise">ReCaptcha v2 Enterprise</h2>
+<h3 id="with-enterprise-parameters">With enterprise parameters</h3>
 <div id="with-enterprise-parameters-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { RecaptchaV2EnterpriseTask } from &quot;node-capmonster&quot;
 
@@ -392,19 +340,14 @@ const client = new RecaptchaV2EnterpriseTask(&quot;&lt;api_key&gt;&quot;)
 const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
     websiteKey: &quot;6Lcg7CMUAAAAANphynKgn9YAgA4tQ2KI_iqRyTwd&quot;,
-    enterprisePayload: '{&quot;s&quot;: &quot;SOME_ADDITIONAL_TOKEN&quot;}',
+    enterprisePayload: { s: &quot;SOME_ADDITIONAL_TOKEN&quot; },
     apiDomain: &quot;www.recaptcha.net&quot;,
 })
 
 const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-cookies">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-cookies">#</doc-anchor-trigger>
-        <span>With cookies</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-cookies">With cookies</h3>
 <div id="with-cookies-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -418,18 +361,8 @@ const result = await client.joinTaskResult(taskId)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="recaptcha-v3">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#recaptcha-v3">#</doc-anchor-trigger>
-        <span>ReCaptcha v3</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="with-score-and-action">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-score-and-action">#</doc-anchor-trigger>
-        <span>With score and action</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="recaptcha-v3">ReCaptcha v3</h2>
+<h3 id="with-score-and-action">With score and action</h3>
 <div id="with-score-and-action-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { RecaptchaV3Task } from &quot;node-capmonster&quot;
 
@@ -445,12 +378,7 @@ const task = client.task({
 const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="enterprise-mode">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#enterprise-mode">#</doc-anchor-trigger>
-        <span>Enterprise mode</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="enterprise-mode">Enterprise mode</h3>
 <div id="enterprise-mode-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -459,12 +387,7 @@ const result = await client.joinTaskResult(taskId)</code></pre>
     isEnterprise: true,
 })</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-nocache-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-nocache-1">#</doc-anchor-trigger>
-        <span>With nocache</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-nocache-1">With nocache</h3>
 <div id="with-nocache-1-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -473,18 +396,8 @@ const result = await client.joinTaskResult(taskId)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="funcaptcha">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#funcaptcha">#</doc-anchor-trigger>
-        <span>FunCaptcha</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="with-blob-data-and-subdomain">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-blob-data-and-subdomain">#</doc-anchor-trigger>
-        <span>With blob data and subdomain</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="funcaptcha">FunCaptcha</h2>
+<h3 id="with-blob-data-and-subdomain">With blob data and subdomain</h3>
 <div id="with-blob-data-and-subdomain-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { FuncaptchaTask } from &quot;node-capmonster&quot;
 
@@ -504,7 +417,7 @@ const result = await client.joinTaskResult(taskId)</code></pre>
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
         <div class="flex items-center ml-4 h-7">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mb-px text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
                 <g fill="currentColor"><g>
                     <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
                     <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
@@ -516,12 +429,7 @@ const result = await client.joinTaskResult(taskId)</code></pre>
         </div>
     </div>
 </div>
-<doc-anchor-target id="with-proxy-and-cookies">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-proxy-and-cookies">#</doc-anchor-trigger>
-        <span>With proxy and cookies</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-proxy-and-cookies">With proxy and cookies</h3>
 <div id="with-proxy-and-cookies-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -535,18 +443,8 @@ const result = await client.joinTaskResult(taskId)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="geetest">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#geetest">#</doc-anchor-trigger>
-        <span>GeeTest</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="v3-with-proxy-and-api-subdomain">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#v3-with-proxy-and-api-subdomain">#</doc-anchor-trigger>
-        <span>v3 with proxy and API subdomain</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="geetest">GeeTest</h2>
+<h3 id="v3-with-proxy-and-api-subdomain">v3 with proxy and API subdomain</h3>
 <div id="v3-with-proxy-and-api-subdomain-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { GeeTestTask } from &quot;node-capmonster&quot;
 
@@ -573,7 +471,7 @@ console.log(result.challenge, result.validate, result.seccode)</code></pre>
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
         <div class="flex items-center ml-4 h-7">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mb-px text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
                 <g fill="currentColor"><g>
                     <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
                     <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
@@ -585,12 +483,7 @@ console.log(result.challenge, result.validate, result.seccode)</code></pre>
         </div>
     </div>
 </div>
-<doc-anchor-target id="v4-with-proxy">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#v4-with-proxy">#</doc-anchor-trigger>
-        <span>v4 with proxy</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="v4-with-proxy">v4 with proxy</h3>
 <div id="v4-with-proxy-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { GeeTestV4Task } from &quot;node-capmonster&quot;
 
@@ -613,18 +506,8 @@ const result = await client.joinTaskResult(taskId)
 console.log(result.captcha_id, result.lot_number, result.pass_token)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="turnstile">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#turnstile">#</doc-anchor-trigger>
-        <span>Turnstile</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="with-action-and-cdata">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-action-and-cdata">#</doc-anchor-trigger>
-        <span>With action and cData</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="turnstile">Turnstile</h2>
+<h3 id="with-action-and-cdata">With action and cData</h3>
 <div id="with-action-and-cdata-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { TurnstileTask } from &quot;node-capmonster&quot;
 
@@ -640,12 +523,7 @@ const task = client.task({
 const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="cloudflare-challenge-token">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#cloudflare-challenge-token">#</doc-anchor-trigger>
-        <span>Cloudflare Challenge (token)</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="cloudflare-challenge-token">Cloudflare Challenge (token)</h3>
 <div id="cloudflare-challenge-token-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -667,12 +545,7 @@ const result = await client.joinTaskResult(taskId)
 
 console.log(result.token)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="cloudflare-challenge-cf_clearance">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#cloudflare-challenge-cf_clearance">#</doc-anchor-trigger>
-        <span>Cloudflare Challenge (cf_clearance)</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="cloudflare-challenge-cf_clearance">Cloudflare Challenge (cf_clearance)</h3>
 <p>Proxy is <strong>required</strong> for cf_clearance mode.</p>
 <div id="cloudflare-challenge-cf_clearance-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
@@ -696,18 +569,8 @@ const result = await client.joinTaskResult(taskId)
 console.log(result.cf_clearance)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="image-to-text">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#image-to-text">#</doc-anchor-trigger>
-        <span>Image to Text</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="from-url">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#from-url">#</doc-anchor-trigger>
-        <span>From URL</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="image-to-text">Image to Text</h2>
+<h3 id="from-url">From URL</h3>
 <div id="from-url-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { ImageToTextTask } from &quot;node-capmonster&quot;
 
@@ -721,12 +584,7 @@ const result = await client.joinTaskResult(taskId)
 
 console.log(result.text)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="numbers-only-with-confidence-threshold">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#numbers-only-with-confidence-threshold">#</doc-anchor-trigger>
-        <span>Numbers only with confidence threshold</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="numbers-only-with-confidence-threshold">Numbers only with confidence threshold</h3>
 <div id="numbers-only-with-confidence-threshold-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     body: imageBase64,
@@ -734,12 +592,7 @@ console.log(result.text)</code></pre>
     recognizingThreshold: 80,
 })</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="math-captcha">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#math-captcha">#</doc-anchor-trigger>
-        <span>Math captcha</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="math-captcha">Math captcha</h3>
 <div id="math-captcha-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     body: imageBase64,
@@ -750,7 +603,7 @@ console.log(result.text)</code></pre>
     <div class="shrink-0 w-1.5 rounded-tl-lg rounded-bl-lg bg-callout-warning"></div>
     <div class="flex w-full py-4 border border-l-0 rounded-tr-lg rounded-br-lg doc-callout bg-callout-base-bg border-callout-base-border" role="alert">
         <div class="flex items-center ml-4 h-7">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mb-px text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
+            <svg xmlns="http://www.w3.org/2000/svg" class="block text-callout-warning" width="22" height="22" viewBox="0 0 24 24" role="presentation">
                 <g fill="currentColor"><g>
                     <path d="M22.48 15.59L14.01 1.45A2.968 2.968 0 0012.16.09c-.78-.19-1.58-.07-2.27.35-.41.25-.76.6-1.01 1.01v.01L.4 15.6c-.83 1.43-.33 3.27 1.1 4.1.45.26.95.4 1.48.4h16.95c.8-.01 1.55-.33 2.11-.9.56-.57.87-1.33.86-2.13a3.04 3.04 0 00-.42-1.48zm-1.87 2.21c-.19.19-.44.3-.69.3H2.99c-.17 0-.34-.05-.49-.13a.992.992 0 01-.37-1.35L10.6 2.48c.08-.14.2-.25.34-.33a.992.992 0 011.37.33l8.46 14.13c.09.15.13.32.13.49 0 .26-.1.51-.29.7z"></path>
                     <path d="M11.45 12.1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1s-1 .45-1 1v4c0 .56.45 1 1 1zM11.46 14.1c-.56 0-1 .45-1 1s.45 1 1 1 1-.45 1-1-.45-1-1-1z"></path>
@@ -762,24 +615,14 @@ console.log(result.text)</code></pre>
         </div>
     </div>
 </div>
-<doc-anchor-target id="with-recognition-module">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-recognition-module">#</doc-anchor-trigger>
-        <span>With recognition module</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-recognition-module">With recognition module</h3>
 <div id="with-recognition-module-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     body: imageBase64,
     CapMonsterModule: &quot;google&quot;,
 })</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="case-sensitive">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#case-sensitive">#</doc-anchor-trigger>
-        <span>Case-sensitive</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="case-sensitive">Case-sensitive</h3>
 <div id="case-sensitive-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     body: imageBase64,
@@ -787,18 +630,8 @@ console.log(result.text)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="aws-waf">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#aws-waf">#</doc-anchor-trigger>
-        <span>AWS WAF</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="voucher-solution-without-cookies">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#voucher-solution-without-cookies">#</doc-anchor-trigger>
-        <span>Voucher solution (without cookies)</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="aws-waf">AWS WAF</h2>
+<h3 id="voucher-solution-without-cookies">Voucher solution (without cookies)</h3>
 <div id="voucher-solution-without-cookies-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { AmazonTask } from &quot;node-capmonster&quot;
 
@@ -816,12 +649,7 @@ const result = await client.joinTaskResult(taskId)
 
 console.log(result.captcha_voucher, result.existing_token)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="challenge-mode">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#challenge-mode">#</doc-anchor-trigger>
-        <span>Challenge mode</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="challenge-mode">Challenge mode</h3>
 <div id="challenge-mode-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -838,12 +666,7 @@ const result = await client.joinTaskResult(taskId)
 
 console.log(result.cookies)</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-proxy">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-proxy">#</doc-anchor-trigger>
-        <span>With proxy</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-proxy">With proxy</h3>
 <div id="with-proxy-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     websiteURL: &quot;https://example.com&quot;,
@@ -858,18 +681,8 @@ console.log(result.cookies)</code></pre>
 })</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="binance">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#binance">#</doc-anchor-trigger>
-        <span>Binance</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="with-proxy-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-proxy-1">#</doc-anchor-trigger>
-        <span>With proxy</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="binance">Binance</h2>
+<h3 id="with-proxy-1">With proxy</h3>
 <div id="with-proxy-1-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { BinanceTask } from &quot;node-capmonster&quot;
 
@@ -890,18 +703,8 @@ const taskId = await client.createWithTask(task)
 const result = await client.joinTaskResult(taskId)</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="data-dome">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#data-dome">#</doc-anchor-trigger>
-        <span>Data Dome</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="full-workflow">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#full-workflow">#</doc-anchor-trigger>
-        <span>Full workflow</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="data-dome">Data Dome</h2>
+<h3 id="full-workflow">Full workflow</h3>
 <div id="full-workflow-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { DataDomeTask, CapmonsterError } from &quot;node-capmonster&quot;
 
@@ -943,18 +746,8 @@ try {
 }</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="imperva">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#imperva">#</doc-anchor-trigger>
-        <span>Imperva</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="full-workflow-1">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#full-workflow-1">#</doc-anchor-trigger>
-        <span>Full workflow</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="imperva">Imperva</h2>
+<h3 id="full-workflow-1">Full workflow</h3>
 <div id="full-workflow-1-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { ImpervaTask, CapmonsterError } from &quot;node-capmonster&quot;
 
@@ -995,18 +788,8 @@ try {
 }</code></pre>
 </doc-codeblock></div>
 <hr>
-<doc-anchor-target id="complex-image">
-    <h2>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#complex-image">#</doc-anchor-trigger>
-        <span>Complex Image</span>
-    </h2>
-</doc-anchor-target>
-<doc-anchor-target id="recaptcha-with-taskdefinition">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#recaptcha-with-taskdefinition">#</doc-anchor-trigger>
-        <span>reCAPTCHA with TaskDefinition</span>
-    </h3>
-</doc-anchor-target>
+<h2 id="complex-image">Complex Image</h2>
+<h3 id="recaptcha-with-taskdefinition">reCAPTCHA with TaskDefinition</h3>
 <div id="recaptcha-with-taskdefinition-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { ComplexImageTask } from &quot;node-capmonster&quot;
 
@@ -1028,13 +811,36 @@ const result = await client.joinTaskResult(taskId)
 
 console.log(result.answer) // [true, false]</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="funcaptcha-images">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#funcaptcha-images">#</doc-anchor-trigger>
-        <span>FunCaptcha images</span>
-    </h3>
-</doc-anchor-target>
-<div id="funcaptcha-images-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<h3 id="recognition-task-with-an-argument">Recognition task with an argument</h3>
+<div id="recognition-task-with-an-argument-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
+    class: &quot;recognition&quot;,
+    imagesBase64: images, // 9 images for bls_3x3
+    metadata: {
+        Task: &quot;bls_3x3&quot;,
+        TaskArgument: &quot;123&quot;,
+    },
+})
+
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResult&lt;boolean[]&gt;(taskId)</code></pre>
+</doc-codeblock></div>
+<h3 id="audio-recognition">Audio recognition</h3>
+<div id="audio-recognition-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const audio = await client.prepareImageFromLocal(&quot;/path/to/audio.wav&quot;)
+
+const task = client.task({
+    class: &quot;recognition&quot;,
+    imagesBase64: [audio],
+    metadata: { Task: &quot;bills_audio&quot; }, // PayloadType &quot;Audio&quot; is added for you
+})
+
+const taskId = await client.createWithTask(task)
+const result = await client.joinTaskResult&lt;number[]&gt;(taskId)</code></pre>
+</doc-codeblock></div>
+<h3 id="funcaptcha-images-deprecated">FunCaptcha images (deprecated)</h3>
+<p><code translate="no" v-pre>class: &quot;funcaptcha&quot;</code> is no longer in the CapMonster Cloud docs; it still sends the request, with a warning.</p>
+<div id="funcaptcha-images-deprecated-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const task = client.task({
     class: &quot;funcaptcha&quot;,
     imageUrls: [&quot;https://example.com/funcaptcha_img.png&quot;],
@@ -1043,12 +849,7 @@ console.log(result.answer) // [true, false]</code></pre>
     },
 })</code></pre>
 </doc-codeblock></div>
-<doc-anchor-target id="with-base64-images-from-local-files">
-    <h3>
-        <doc-anchor-trigger class="header-anchor-trigger" to="#with-base64-images-from-local-files">#</doc-anchor-trigger>
-        <span>With base64 images from local files</span>
-    </h3>
-</doc-anchor-target>
+<h3 id="with-base64-images-from-local-files">With base64 images from local files</h3>
 <div id="with-base64-images-from-local-files-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
 <pre translate="no" class="language-typescript"><code v-pre class="language-typescript">const img1 = await client.prepareImageFromLocal(&quot;/path/to/image1.png&quot;)
 const img2 = await client.prepareImageFromLocal(&quot;/path/to/image2.png&quot;)
@@ -1060,6 +861,48 @@ const task = client.task({
         Task: &quot;Select all images with traffic lights&quot;,
     },
 })</code></pre>
+</doc-codeblock></div>
+<hr>
+<h2 id="hunt">Hunt</h2>
+<h3 id="with-the-meta-token-and-proxy">With the meta token and proxy</h3>
+<div id="with-the-meta-token-and-proxy-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { HuntTask } from &quot;node-capmonster&quot;
+
+const client = new HuntTask(&quot;&lt;api_key&gt;&quot;)
+
+const taskId = await client.createWithTask({
+    websiteURL: &quot;https://example.com/login&quot;,
+    metadata: {
+        apiGetLib: &quot;https://example.com/hd-api/external/apps/&lt;app-hash&gt;/api.js&quot;,
+        data: &quot;&lt;meta.token from the site's error response&gt;&quot;,
+    },
+    proxy: {
+        proxyType: &quot;http&quot;,
+        proxyAddress: &quot;1.2.3.4&quot;,
+        proxyPort: 8080,
+    },
+})
+const result = await client.joinTaskResult(taskId)</code></pre>
+</doc-codeblock></div>
+<hr>
+<h2 id="alibaba">Alibaba</h2>
+<h3 id="with-punishurl-and-cookies">With punishUrl and cookies</h3>
+<div id="with-punishurl-and-cookies-code-1" class="codeblock-wrapper"><doc-codeblock line-numbers>
+<pre translate="no" class="language-typescript"><code v-pre class="language-typescript">import { AlibabaTask } from &quot;node-capmonster&quot;
+
+const client = new AlibabaTask(&quot;&lt;api_key&gt;&quot;)
+
+const taskId = await client.createWithTask({
+    websiteURL: &quot;https://example.com&quot;,
+    metadata: {
+        punishUrl: &quot;https://example.com/punish?x5secdata=...&quot;,
+        cookieRequired: true,
+    },
+})
+const result = await client.joinTaskResult(taskId)
+
+// With punishUrl the solution holds only the cookies
+console.log(result.domains)</code></pre>
 </doc-codeblock></div>
 
                 
@@ -1120,6 +963,6 @@ const task = client.task({
 
     <div id="retype-overlay-target"></div>
 
-    <script data-cfasync="false">window.__DOCS__ = { "title": "Examples", level: 1, icon: "file", hasPrism: true, hasMermaid: false, hasMath: false, tocDepth: 23 }</script>
+        <script data-cfasync="false">window.__DOCS__ = { "title": "Examples", level: 1, icon: "file", hasPrism: true, hasInstagram: false, hasMermaid: false, hasMath: false, tocDepth: 23, "md": "/examples.md" }</script>
 </body>
 </html>
