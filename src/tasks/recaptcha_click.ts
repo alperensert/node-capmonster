@@ -1,5 +1,15 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
+/**
+ * @deprecated since v1.1.0, CapMonster Cloud documents reCAPTCHA click as
+ * {@link ComplexImageTask} with `class: "recaptcha"`. Will be removed in 2.0.
+ */
 export class RecaptchaClickTask extends UAProxy {
     /**
      * Initialize a new RecaptchaClickTask for handling reCAPTCHA click-based captchas
@@ -27,6 +37,9 @@ export class RecaptchaClickTask extends UAProxy {
         task: Omit<IRecaptchaClickTaskRequest, "type"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        warnOnce(
+            'RecaptchaClickTask is deprecated: CapMonster Cloud documents reCAPTCHA click as ComplexImageTask with class "recaptcha". It will be removed in 2.0.'
+        )
         const data: IRecaptchaClickTaskRequest = {
             type: "RecaptchaClickTask",
             ...rest,

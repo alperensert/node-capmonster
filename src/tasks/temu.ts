@@ -1,5 +1,9 @@
-import { ITask, ITaskSolution, UAProxy } from "../capmonster"
+import { ITask, ITaskSolution, UAProxy, warnOnce } from "../capmonster"
 
+/**
+ * @deprecated since v1.1.0, TemuTask is no longer in the CapMonster Cloud
+ * docs. Will be removed in 2.0.
+ */
 export class TemuTask extends UAProxy {
     /**
      * Initialize a new TemuTask for handling Temu captchas
@@ -24,6 +28,9 @@ export class TemuTask extends UAProxy {
     public createWithTask = async (
         task: Omit<ITemuTaskRequest, "type" | "class">
     ): Promise<number> => {
+        warnOnce(
+            "TemuTask is deprecated: it is no longer in the CapMonster Cloud docs and may stop working. It will be removed in 2.0."
+        )
         const data: ITemuTaskRequest = {
             type: "CustomTask",
             class: "Temu",
@@ -85,6 +92,13 @@ interface ITemuTaskRequest extends ITask {
      * Temu website key
      */
     websiteKey: string
+    metadata?: {
+        /**
+         * Cookies from `document.cookie` on the page with the captcha
+         * @since v1.1.0
+         */
+        cookie: string
+    }
 }
 
 // eslint-disable-next-line @typescript-eslint/no-empty-interface

@@ -1,5 +1,15 @@
-import { ITask, ITaskSolution, ProxyConfig, UAProxy } from "../capmonster"
+import {
+    ITask,
+    ITaskSolution,
+    ProxyConfig,
+    UAProxy,
+    warnOnce,
+} from "../capmonster"
 
+/**
+ * @deprecated since v1.1.0, CastleTask is no longer in the CapMonster Cloud
+ * docs. Will be removed in 2.0.
+ */
 export class CastleTask extends UAProxy {
     /**
      * Initialize a new CastleTask for handling Castle captchas
@@ -27,6 +37,9 @@ export class CastleTask extends UAProxy {
         task: Omit<ICastleTaskRequest, "type"> & { proxy?: ProxyConfig }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        warnOnce(
+            "CastleTask is deprecated: it is no longer in the CapMonster Cloud docs and may stop working. It will be removed in 2.0."
+        )
         const data: ICastleTaskRequest = {
             type: "CastleTask",
             ...rest,
