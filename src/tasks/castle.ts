@@ -44,7 +44,7 @@ export class CastleTask extends UAProxy {
             type: "CastleTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData] = this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }

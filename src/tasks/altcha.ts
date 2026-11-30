@@ -44,7 +44,9 @@ export class AltchaTask extends UAProxy {
         const data: IAltchaTaskRequest = rest.metadata
             ? { type: "CustomTask", class: "altcha", ...rest }
             : { type: "AltchaTask", ...rest }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData] = rest.metadata
+            ? this.isProxyTask(data, proxy)
+            : this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -129,5 +131,13 @@ interface IAltchaTaskRequest extends ITask {
     metadata?: IAltchaTaskRequestMetadata
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface IAltchaTaskResponse extends ITaskSolution {}
+interface IAltchaTaskResponse extends ITaskSolution {
+    /**
+     * Returned for the documented (metadata) form
+     * @since v1.1.0
+     */
+    data?: {
+        token: string
+        number: number
+    }
+}

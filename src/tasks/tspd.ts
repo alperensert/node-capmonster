@@ -41,7 +41,9 @@ export class TSPDTask extends UAProxy {
         const data: ITSPDTaskRequest = rest.metadata
             ? { type: "CustomTask", class: "tspd", ...rest }
             : { type: "TSPDTask", ...rest }
-        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        const [proxyData, hasProxy] = rest.metadata
+            ? this.isProxyTask(data, proxy)
+            : this.isLegacyProxyTask(data, proxy)
         if (rest.metadata && !hasProxy) warnProxyRequired("TSPDTask")
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
@@ -120,5 +122,10 @@ interface ITSPDTaskRequest extends ITask {
     metadata?: ITSPDTaskRequestMetadata
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface ITSPDTaskResponse extends ITaskSolution {}
+interface ITSPDTaskResponse extends ITaskSolution {
+    /**
+     * Cookies to set, keyed by domain. Returned for the documented (metadata) form.
+     * @since v1.1.0
+     */
+    Domains?: Record<string, { Cookies: Record<string, string> }>
+}

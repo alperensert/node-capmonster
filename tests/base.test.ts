@@ -171,13 +171,22 @@ describe("UAProxy", () => {
         )
         expect(isUserAgentTask as boolean).toBe(true)
     })
-    test("check isProxyTask +Proxyless", () => {
+    test("check isProxyTask without proxy keeps the type", () => {
         const taskType = "ReCaptchaV2_jstkidding"
         const task: ITask = {
             type: taskType,
         }
         const [data, isProxyTask] = (captcha as any)["isProxyTask"](task)
-        expect((data as ITask).type).toContain("Proxyless")
+        expect((data as ITask).type).toBe(taskType)
+        expect(isProxyTask as boolean).toBe(false)
+    })
+    test("check isLegacyProxyTask +Proxyless", () => {
+        const taskType = "ReCaptchaV2_jstkidding"
+        const task: ITask = {
+            type: taskType,
+        }
+        const [data, isProxyTask] = (captcha as any)["isLegacyProxyTask"](task)
+        expect((data as ITask).type).toBe(`${taskType}Proxyless`)
         expect(isProxyTask as boolean).toBe(false)
     })
 })

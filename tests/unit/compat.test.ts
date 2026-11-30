@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // Calls written against the 1.0 types must still compile and send the same
-// request (apart from the dropped "Proxyless" suffix).
+// request. Only documented task types lose the 1.0 "Proxyless" suffix.
 import { describe, test, expect, beforeEach, afterEach, spyOn } from "bun:test"
 import {
     AltchaTask,
@@ -74,10 +74,10 @@ describe("1.0 call forms", () => {
         await tspd.createWithTask(tspd.task(base))
         await waitroom.createWithTask(waitroom.task(base))
         expect(sent.map((s) => s[0].type)).toEqual([
-            "AltchaTask",
-            "HuntTask",
-            "TSPDTask",
-            "TurnstileWaitroomTask",
+            "AltchaTaskProxyless",
+            "HuntTaskProxyless",
+            "TSPDTaskProxyless",
+            "TurnstileWaitroomTaskProxyless",
         ])
         expect(sent.every((s) => s[0].websiteKey === "key")).toBe(true)
     })

@@ -41,7 +41,8 @@ export class TenDITask extends UAProxy {
             type: "CustomTask",
             class: "TenDI",
             ...rest,
-            ...this.resolveProxy(proxy),
+            // Per-task proxy only: 1.0 never sent the global proxy for TenDI
+            ...proxy,
         }
         const [userAgentData] = this.isUserAgentTask(data)
         return await this._createTask(userAgentData)

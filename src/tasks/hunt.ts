@@ -55,7 +55,7 @@ export class HuntTask extends UAProxy {
             const [userAgentData] = this.isUserAgentTask(proxyData)
             return await this._createTask(userAgentData)
         }
-        if (!rest.websiteKey)
+        if (rest.websiteKey === undefined)
             throw invalidTaskData(
                 "HuntTask: pass metadata (or the deprecated websiteKey)"
             )
@@ -66,7 +66,7 @@ export class HuntTask extends UAProxy {
             type: "HuntTask",
             ...rest,
         }
-        const [proxyData] = this.isProxyTask(data, proxy)
+        const [proxyData] = this.isLegacyProxyTask(data, proxy)
         const [userAgentData] = this.isUserAgentTask(proxyData)
         return await this._createTask(userAgentData)
     }
@@ -150,5 +150,12 @@ interface IHuntTaskRequest extends ITask {
     websiteKey?: string
 }
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-interface IHuntTaskResponse extends ITaskSolution {}
+interface IHuntTaskResponse extends ITaskSolution {
+    /**
+     * Returned for the documented (metadata) form
+     * @since v1.1.0
+     */
+    data?: {
+        token: string
+    }
+}

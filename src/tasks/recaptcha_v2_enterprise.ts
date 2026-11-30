@@ -108,8 +108,10 @@ interface IRecaptchaV2ETaskRequest extends ITask {
      * Some implementations of the reCAPTCHA Enterprise
      * widget may contain additional parameters that are passed to
      * the “grecaptcha.enterprise.render” method along with the sitekey.
+     * The API documents it as an object, e.g. `{ s: "<value>" }` (since v1.1.0);
+     * a string is still sent as it is.
      */
-    enterprisePayload?: string
+    enterprisePayload?: string | { s: string }
     /**
      * Domain address from which to load reCAPTCHA Enterprise.
      * For example:

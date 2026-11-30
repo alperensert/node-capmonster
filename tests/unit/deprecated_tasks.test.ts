@@ -23,8 +23,8 @@ afterEach(() => {
 })
 
 const tasks = [
-    { Class: RecaptchaClickTask, type: "RecaptchaClickTask" },
-    { Class: CastleTask, type: "CastleTask" },
+    { Class: RecaptchaClickTask, type: "RecaptchaClickTaskProxyless" },
+    { Class: CastleTask, type: "CastleTaskProxyless" },
     { Class: TemuTask, type: "CustomTask" },
 ] as const
 

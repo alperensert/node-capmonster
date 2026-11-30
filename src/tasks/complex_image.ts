@@ -98,6 +98,10 @@ export class ComplexImageTask extends UAProxy {
         )
 
     private recognitionTask = (task: ComplexImageRecognitionInput) => {
+        if (!task.metadata?.Task)
+            throw invalidTaskData(
+                "ComplexImageTask: recognition tasks require metadata.Task"
+            )
         const name = task.metadata.Task
         if (name === "bls")
             warnOnce(
@@ -134,9 +138,9 @@ type ComplexImageRecaptchaInput = RequireAtLeastOne<
     "imageUrls" | "imagesBase64"
 >
 
-type ComplexImageRecognitionInput = RequireAtLeastOne<
-    Omit<IComplexImageRecognitionTaskRequest, "type">,
-    "imageUrls" | "imagesBase64"
+type ComplexImageRecognitionInput = Omit<
+    IComplexImageRecognitionTaskRequest,
+    "type"
 >
 
 type ComplexImageTaskInput =
@@ -209,13 +213,9 @@ interface IComplexImageRecognitionTaskRequest extends ITask {
     type: "ComplexImageTask"
     class: "recognition"
     /**
-     * List with image URLs.
-     */
-    imageUrls?: string[]
-    /**
      * List with images (or audio for "bills_audio") in base64 format
      */
-    imagesBase64?: string[]
+    imagesBase64: string[]
     metadata: {
         /**
          * The recognition task

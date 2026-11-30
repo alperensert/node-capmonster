@@ -80,7 +80,7 @@ describe("AltchaTask - Unit", () => {
             websiteKey: "site-key",
         })
         expect(sentTask(mockPost)).toEqual({
-            type: "AltchaTask",
+            type: "AltchaTaskProxyless",
             websiteURL: "https://example.com",
             websiteKey: "site-key",
         })
@@ -175,7 +175,7 @@ describe("TSPDTask - Unit", () => {
             websiteURL: "https://example.com",
             websiteKey: "site-key",
         })
-        expect(sentTask(mockPost).type).toBe("TSPDTask")
+        expect(sentTask(mockPost).type).toBe("TSPDTaskProxyless")
         expect(warn.mock.calls[0][0]).toContain("removed in 2.0")
     })
 })
@@ -222,7 +222,7 @@ describe("TurnstileWaitroomTask - Unit", () => {
             websiteKey: "xxx",
         })
         expect(sentTask(mockPost)).toEqual({
-            type: "TurnstileWaitroomTask",
+            type: "TurnstileWaitroomTaskProxyless",
             websiteURL: "https://example.com",
             websiteKey: "xxx",
         })
@@ -301,7 +301,7 @@ describe("HuntTask - Unit", () => {
             websiteKey: "site-key",
         })
         expect(sentTask(mockPost)).toEqual({
-            type: "HuntTask",
+            type: "HuntTaskProxyless",
             websiteURL: "https://example.com",
             websiteKey: "site-key",
         })

@@ -42,6 +42,8 @@ export class AlibabaTask extends UAProxy {
         }
     ): Promise<number> => {
         const { proxy, ...rest } = task
+        if (!rest.metadata)
+            throw invalidTaskData("AlibabaTask: metadata is required")
         if (
             !rest.metadata.punishUrl &&
             (!rest.metadata.sceneId || !rest.metadata.prefix)
@@ -158,7 +160,10 @@ interface IAlibabaTaskRequest extends ITask {
 }
 
 interface IAlibabaTaskResponse extends ITaskSolution {
-    data: {
+    /**
+     * Not returned for tasks with `punishUrl`, which return only `domains`
+     */
+    data?: {
         /**
          * JSON string with sceneId, certifyId, deviceToken and data
          */

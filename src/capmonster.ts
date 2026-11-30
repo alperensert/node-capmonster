@@ -384,6 +384,20 @@ export class UAProxy extends CapmonsterClient {
         return [data, false]
     }
 
+    /**
+     * The 1.0 behaviour of {@link isProxyTask}, kept for deprecated request
+     * forms so they are sent exactly as before: without a proxy, "Proxyless"
+     * is appended to the type. Will be removed in 2.0.
+     */
+    protected isLegacyProxyTask = <T extends ITask>(
+        data: T,
+        taskProxy?: ProxyConfig
+    ): [(T & IProxyTaskRequest) | T, boolean] => {
+        const [proxyData, hasProxy] = this.isProxyTask(data, taskProxy)
+        if (hasProxy) return [proxyData, true]
+        return [{ ...data, type: `${data.type}Proxyless` }, false]
+    }
+
     protected resolveProxy = (taskProxy?: ProxyConfig): IProxyTaskRequest => {
         return taskProxy ?? this.proxy
     }

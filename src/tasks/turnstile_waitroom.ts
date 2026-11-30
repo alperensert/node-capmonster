@@ -55,10 +55,16 @@ export class TurnstileWaitroomTask extends UAProxy {
                   ...rest,
               }
             : { type: "TurnstileWaitroomTask", ...rest }
-        const [proxyData, hasProxy] = this.isProxyTask(data, proxy)
+        const [proxyData, hasProxy] = rest.htmlPageBase64
+            ? this.isProxyTask(data, proxy)
+            : this.isLegacyProxyTask(data, proxy)
         if (rest.htmlPageBase64 && !hasProxy)
             warnProxyRequired("TurnstileWaitroomTask")
         const [userAgentData] = this.isUserAgentTask(proxyData)
+        if (rest.htmlPageBase64 && !userAgentData.userAgent)
+            warnOnce(
+                "TurnstileWaitroomTask: CapMonster Cloud requires the userAgent the page was loaded with, but none was given. The task may fail."
+            )
         return await this._createTask(userAgentData)
     }
 
